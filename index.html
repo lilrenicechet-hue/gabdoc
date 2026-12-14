@@ -15,7 +15,23 @@
 // =====================================================================
 window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph4ZNQYIb9gwZoNombjmQCgStbbE16FtP7GAtpxmNKebL9MFmeD6Oh_dzzAVf3rLg/exec" };
 </script>
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}#ces-corpo > :not(.gs-caixa) { flex-shrink: 0; }
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.rec-topo { display: flex; align-items: center; gap: 12px; }
+.rec-ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-size: 18px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); box-shadow: 0 6px 16px -6px rgba(37, 99, 235, .6); flex-shrink: 0; }
+.rec-passos { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.rec-passos li { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--ink3); padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); }
+.rec-passos li span { width: 20px; height: 20px; border-radius: 999px; display: grid; place-items: center; font-size: 11px; background: var(--line); color: var(--ink2); flex-shrink: 0; }
+.rec-passos li.on { color: #1d4ed8; border-color: color-mix(in srgb, #2563eb 40%, var(--line)); background: color-mix(in srgb, #2563eb 7%, var(--card)); }
+.rec-passos li.on span { background: #2563eb; color: #fff; }
+.rec-enviado { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink2); padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, #16a34a 8%, var(--card)); border: 1px solid color-mix(in srgb, #16a34a 30%, var(--line)); }
+.rec-enviado i { color: #16a34a; font-size: 16px; }
+.rec-codigo { display: block; width: 100%; margin-top: 6px; text-align: center; font-family: ui-monospace, Consolas, Menlo, monospace; font-size: 28px; font-weight: 700; letter-spacing: .45em; padding: 12px 0 12px .45em; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card2); color: var(--ink); }
+.rec-codigo:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px color-mix(in srgb, #2563eb 22%, transparent); }
+.rec-codigo::placeholder { color: color-mix(in srgb, var(--ink3) 45%, transparent); }
+.rec-forca { display: flex; flex-direction: column; gap: 5px; }
+.rec-forca-barra { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.rec-forca-barra span { display: block; height: 100%; width: 0; transition: width .25s, background .25s; }
+.rec-forca small { font-size: 11.5px; color: var(--ink3); font-weight: 600; }
+#ces-corpo > :not(.gs-caixa) { flex-shrink: 0; }
 .nm-cat.cs-tipo { font-size: 13px; line-height: 1.2; padding: 10px 6px; min-height: 0; letter-spacing: 0; white-space: normal; }
 @media (max-width: 767px) {
   #ces-corpo .ces-kpis { display: flex; overflow-x: auto; scrollbar-width: none; gap: 8px; }
@@ -33,9 +49,10 @@ window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph
 <title>GABDoc - Assessoria de Secretária</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#0f172a">
-<meta name="gabdoc-versao" content="1.74.0">
+<meta name="gabdoc-versao" content="1.75.0">
 <script type="application/json" id="gabdoc-novidades">[
-  "Cessões: saiu também a data de publicação; para marcar como publicada basta escolher o status (ou o botão Publicada na linha)"
+  "Esqueci minha senha: na tela de entrada, peça um código de 6 números no e-mail cadastrado e escolha uma nova senha sozinho",
+  "O código vale por 15 minutos e só pode ser usado uma vez; quem não tem e-mail cadastrado tem o pedido enviado ao Administrador"
 ]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -2334,8 +2351,48 @@ window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph
             <button type="submit" id="btn-login-planilha" class="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold py-4 px-6 rounded-xl shadow-[0_4px_14px_0_rgba(37,99,235,0.39)] transition-all text-xs uppercase tracking-widest flex items-center justify-center gap-3">
               <span id="btn-login-texto">Entrar no Sistema</span><i class="fa-solid fa-arrow-right-to-bracket"></i>
             </button>
-            <p class="text-[11px] text-ink3 text-center">Esqueceu a senha ou ainda não tem uma? Procure o Administrador do GABDoc.</p>
+            <div class="flex items-center justify-between gap-3 text-[12px]">
+              <button type="button" id="btn-esqueci" onclick="abrirRecuperar()" class="font-semibold text-blue-600 hover:text-blue-700 hover:underline inline-flex items-center gap-1.5"><i class="fa-solid fa-key text-[11px]"></i>Esqueci minha senha</button>
+              <span class="text-ink3 text-right">Ainda não tem senha? Procure o Administrador.</span>
+            </div>
           </form>
+          <div id="login-recuperar" class="hidden space-y-4" aria-live="polite">
+            <button type="button" onclick="fecharRecuperar()" class="text-[12.5px] font-semibold text-ink3 hover:text-ink inline-flex items-center gap-1.5"><i class="fa-solid fa-arrow-left"></i>Voltar para o login</button>
+            <div class="rec-topo">
+              <span class="rec-ico" aria-hidden="true"><i class="fa-solid fa-key"></i></span>
+              <div class="min-w-0"><h3 class="text-[17px] font-bold text-ink leading-tight">Redefinir a senha</h3><p class="text-[12.5px] text-ink3 mt-0.5" id="rec-sub">Enviamos um código de 6 números para o e-mail cadastrado no seu usuário.</p></div>
+            </div>
+            <ol class="rec-passos" aria-hidden="true"><li class="on" data-p="1"><span>1</span>Usuário</li><li data-p="2"><span>2</span>Código e nova senha</li></ol>
+            <div id="rec-aviso" class="hidden text-xs font-medium rounded-xl px-4 py-3 border"></div>
+            <form id="rec-p1" class="space-y-4" onsubmit="event.preventDefault(); recPedir();">
+              <div class="relative">
+                <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-blue-500/70"></i>
+                <select id="rec-user" class="w-full pl-12 pr-4 py-4 rounded-xl border border-line bg-card2 text-sm text-ink font-medium appearance-none" aria-label="Usuário"></select>
+              </div>
+              <button type="submit" id="btn-rec-pedir" class="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold py-4 px-6 rounded-xl transition-all text-xs uppercase tracking-widest flex items-center justify-center gap-3"><span>Enviar código por e-mail</span><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+            <form id="rec-p2" class="space-y-3 hidden" onsubmit="event.preventDefault(); recRedefinir();" autocomplete="off">
+              <div class="rec-enviado"><i class="fa-solid fa-envelope-circle-check"></i><span id="rec-para">Código enviado.</span></div>
+              <label class="block"><span class="text-[12px] font-semibold text-ink2">Código recebido</span>
+                <input id="rec-codigo" class="rec-codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000" aria-label="Código de 6 números" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6);recForca()"></label>
+              <div class="relative">
+                <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-blue-500/70"></i>
+                <input type="password" id="rec-nova" autocomplete="new-password" placeholder="Nova senha" oninput="recForca()" class="w-full pl-12 pr-12 py-4 rounded-xl border border-line bg-card2 text-sm text-ink font-medium" aria-label="Nova senha">
+                <button type="button" onclick="const t=$('rec-nova').type==='password'?'text':'password';$('rec-nova').type=t;$('rec-nova2').type=t" class="absolute right-4 top-1/2 -translate-y-1/2 text-ink3" aria-label="Mostrar ou ocultar senha"><i class="fa-regular fa-eye"></i></button>
+              </div>
+              <div class="relative">
+                <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-blue-500/70"></i>
+                <input type="password" id="rec-nova2" autocomplete="new-password" placeholder="Repita a nova senha" oninput="recForca()" class="w-full pl-12 pr-4 py-4 rounded-xl border border-line bg-card2 text-sm text-ink font-medium" aria-label="Repita a nova senha">
+              </div>
+              <div class="rec-forca" id="rec-forca"><span class="rec-forca-barra"><span></span></span><small></small></div>
+              <button type="submit" id="btn-rec-redef" class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold py-4 px-6 rounded-xl transition-all text-xs uppercase tracking-widest flex items-center justify-center gap-3"><span>Redefinir e entrar</span><i class="fa-solid fa-check"></i></button>
+              <div class="flex items-center justify-between text-[12px]">
+                <button type="button" id="btn-rec-reenviar" onclick="recPedir(true)" class="font-semibold text-blue-600 hover:underline disabled:text-ink3 disabled:no-underline">Reenviar código</button>
+                <button type="button" onclick="recPasso(1)" class="font-semibold text-ink3 hover:text-ink">Trocar de usuário</button>
+              </div>
+              <p class="text-[11px] text-ink3">Não chegou? Veja a caixa de spam. O código vale por <b id="rec-val">15</b> minutos.</p>
+            </form>
+          </div>
           <div class="space-y-4" id="login-claude">
             <div class="flex items-center gap-3 rounded-xl border border-line bg-card2 px-4 py-4">
               <div id="login-avatar" class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold flex-shrink-0"><i class="fa-regular fa-user"></i></div>
@@ -3263,6 +3320,83 @@ async function entrarPlanilha() {
     avisoLogin(e.message);
     $('login-pass').select();
   } finally { btn.disabled = false; $('btn-login-texto').textContent = 'Entrar no Sistema'; }
+}
+/* ========================= Esqueci minha senha ========================= */
+const Rec = { timer: null, intervalo: 60 };
+function abrirRecuperar() {
+  const sel = $('login-user'), rs = $('rec-user');
+  rs.innerHTML = sel.innerHTML; rs.value = sel.value || '';
+  if (!rs.value) rs.selectedIndex = 0;
+  $('login-planilha').classList.add('hidden'); $('login-recuperar').classList.remove('hidden');
+  recAviso(''); recPasso(1);
+  setTimeout(() => rs.focus(), 50);
+}
+function fecharRecuperar() {
+  $('login-recuperar').classList.add('hidden'); $('login-planilha').classList.remove('hidden');
+  clearInterval(Rec.timer);
+}
+function recAviso(msg, tipo = 'erro') {
+  const el = $('rec-aviso'); if (!msg) { el.classList.add('hidden'); return; }
+  el.textContent = msg;
+  el.className = 'text-xs font-medium rounded-xl px-4 py-3 border ' + (tipo === 'erro' ? 'bg-red-50 text-red-800 border-red-200' : tipo === 'ok' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-amber-50 text-amber-900 border-amber-200');
+}
+function recPasso(n) {
+  $('rec-p1').classList.toggle('hidden', n !== 1); $('rec-p2').classList.toggle('hidden', n !== 2);
+  document.querySelectorAll('.rec-passos li').forEach(li => li.classList.toggle('on', +li.dataset.p <= n));
+  $('rec-sub').textContent = n === 1 ? 'Enviamos um código de 6 números para o e-mail cadastrado no seu usuário.' : 'Digite o código que chegou no seu e-mail e escolha a nova senha.';
+  if (n === 1) { clearInterval(Rec.timer); recAviso(''); }
+}
+function recContagem(seg) {
+  const b = $('btn-rec-reenviar'); clearInterval(Rec.timer);
+  let t = seg;
+  const tick = () => { if (t <= 0) { b.disabled = false; b.textContent = 'Reenviar código'; clearInterval(Rec.timer); return; } b.disabled = true; b.textContent = `Reenviar em ${t}s`; t--; };
+  tick(); Rec.timer = setInterval(tick, 1000);
+}
+async function recPedir(reenviar) {
+  const usuario = $('rec-user').value;
+  if (!usuario) return recAviso('Selecione o seu usuário.');
+  const btn = reenviar ? $('btn-rec-reenviar') : $('btn-rec-pedir'); btn.disabled = true;
+  try {
+    const r = await API.post('esqueci_senha', { usuario, appUrl: location.href.split('#')[0] }, 45000);
+    if (!r.enviado) { recAviso(r.message, 'aviso'); btn.disabled = false; return; }
+    $('rec-para').innerHTML = `Código enviado para <b>${esc(r.email)}</b>`;
+    $('rec-val').textContent = r.validadeMin || 15;
+    recPasso(2); recAviso(reenviar ? 'Enviamos um novo código. O anterior não vale mais.' : '', 'ok');
+    recContagem(r.intervalo || Rec.intervalo);
+    if (!reenviar) { $('rec-codigo').value = ''; $('rec-nova').value = ''; $('rec-nova2').value = ''; recForca(); }
+    setTimeout(() => $('rec-codigo').focus(), 50);
+  } catch (e) {
+    recAviso(e.message);
+    const m = /Aguarde (\d+) segundos/.exec(e.message || '');
+    if (reenviar && m) recContagem(+m[1]); else btn.disabled = false;
+  } finally { if (!reenviar) btn.disabled = false; }
+}
+function recForca() {
+  const v = $('rec-nova').value, v2 = $('rec-nova2').value, el = $('rec-forca');
+  let p = 0; if (v.length >= 6) p++; if (v.length >= 10) p++; if (/[a-z]/.test(v) && /[A-Z]/.test(v)) p++; if (/\d/.test(v)) p++; if (/[^\w\s]/.test(v)) p++;
+  const [rot, cor, pct] = !v ? ['', 'var(--line)', 0] : v.length < 6 ? ['Muito curta: use pelo menos 6 caracteres', '#dc2626', 15] : p <= 2 ? ['Fraca', '#ea580c', 40] : p <= 3 ? ['Razoável', '#d97706', 65] : ['Forte', '#16a34a', 100];
+  el.querySelector('.rec-forca-barra span').style.cssText = `width:${pct}%;background:${cor}`;
+  const dif = v2 && v !== v2;
+  el.querySelector('small').innerHTML = dif ? '<span style="color:#dc2626">As duas senhas não são iguais</span>' : rot ? `<span style="color:${cor}">${rot}</span>` : 'Use letras maiúsculas, minúsculas, números e símbolos.';
+}
+async function recRedefinir() {
+  const usuario = $('rec-user').value, codigo = $('rec-codigo').value.replace(/\D/g, ''), nova = $('rec-nova').value;
+  if (codigo.length !== 6) { $('rec-codigo').focus(); return recAviso('Digite os 6 números do código.'); }
+  if (nova.length < 6) { $('rec-nova').focus(); return recAviso('A nova senha precisa ter pelo menos 6 caracteres.'); }
+  if (nova !== $('rec-nova2').value) { $('rec-nova2').focus(); return recAviso('As duas senhas não são iguais.'); }
+  const btn = $('btn-rec-redef'); btn.disabled = true;
+  try {
+    await API.post('redefinir_senha', { usuario, codigo, nova }, 45000);
+    clearInterval(Rec.timer);
+    fecharRecuperar();
+    $('login-user').value = usuario; $('login-pass').value = nova;
+    avisoLogin('Senha redefinida. Entrando…', 'aviso');
+    toast('Senha redefinida.', 'fa-key');
+    await entrarPlanilha();
+  } catch (e) {
+    recAviso(e.message);
+    if (/Peça um novo|venceu|muitas vezes/.test(e.message || '')) { $('rec-codigo').value = ''; const b = $('btn-rec-reenviar'); b.disabled = false; b.textContent = 'Pedir novo código'; clearInterval(Rec.timer); }
+  } finally { btn.disabled = false; }
 }
 function sessaoExpirada(msg) {
   if (!Store.sessao) return;
