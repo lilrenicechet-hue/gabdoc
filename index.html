@@ -9,13 +9,28 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="GABDoc">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="referrer" content="no-referrer">
+<!--gabdoc-csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://cdnjs.cloudflare.com https://www.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; media-src 'self' blob: data:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'none'"><!--/gabdoc-csp-->
 <script>
 // =====================================================================
 // CONFIGURAÇÃO: link do Web App do Apps Script da planilha (termina em /exec).
 // =====================================================================
 window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph4ZNQYIb9gwZoNombjmQCgStbbE16FtP7GAtpxmNKebL9MFmeD6Oh_dzzAVf3rLg/exec" };
 </script>
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.rec-topo { display: flex; align-items: center; gap: 12px; }
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.inativo-aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 300; display: flex; align-items: center; gap: 14px; max-width: min(520px, calc(100vw - 32px)); padding: 14px 16px; border-radius: 16px; background: var(--card); color: var(--ink); border: 1px solid color-mix(in srgb, #d97706 45%, var(--line)); box-shadow: 0 18px 40px -12px rgba(15, 23, 42, .45); }
+.inativo-aviso > i { font-size: 22px; color: #d97706; }
+.inativo-aviso p { font-size: 12.5px; color: var(--ink2); margin: 2px 0 0; }
+.sg-topo { display: flex; align-items: center; gap: 14px; }
+.sg-escudo { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; color: #fff; background: linear-gradient(135deg, #16a34a, #0f766e); flex-shrink: 0; }
+.sg-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+@media (min-width: 900px) { .sg-lista-2 { grid-template-columns: 1fr 1fr; } }
+.sg-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card2); }
+.sg-item b { font-size: 13px; color: var(--ink); } .sg-item p { font-size: 12.5px; color: var(--ink2); margin: 2px 0 0; line-height: 1.45; }
+.sg-ico { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; flex-shrink: 0; color: #64748b; background: color-mix(in srgb, #64748b 12%, transparent); }
+.sg-item.ok .sg-ico { color: #16a34a; background: color-mix(in srgb, #16a34a 13%, transparent); }
+.sg-item.atencao { border-color: color-mix(in srgb, #d97706 45%, var(--line)); background: color-mix(in srgb, #d97706 6%, var(--card)); }
+.sg-item.atencao .sg-ico { color: #d97706; background: color-mix(in srgb, #d97706 14%, transparent); }
+.rec-topo { display: flex; align-items: center; gap: 12px; }
 .rec-ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-size: 18px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); box-shadow: 0 6px 16px -6px rgba(37, 99, 235, .6); flex-shrink: 0; }
 .rec-passos { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0; }
 .rec-passos li { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--ink3); padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); }
@@ -49,10 +64,12 @@ window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph
 <title>GABDoc - Assessoria de Secretária</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#0f172a">
-<meta name="gabdoc-versao" content="1.75.0">
+<meta name="gabdoc-versao" content="1.76.0">
 <script type="application/json" id="gabdoc-novidades">[
-  "Esqueci minha senha: na tela de entrada, peça um código de 6 números no e-mail cadastrado e escolha uma nova senha sozinho",
-  "O código vale por 15 minutos e só pode ser usado uma vez; quem não tem e-mail cadastrado tem o pedido enviado ao Administrador"
+  "Segurança: as senhas agora ficam na própria planilha, na aba Usuários, só como hash (PBKDF2 com sal e chave secreta do servidor); ninguém consegue ver a senha",
+  "Senhas novas precisam ter pelo menos 8 caracteres, com letras e números; quem tem senha temporária só usa o sistema depois de trocar",
+  "O GABDoc sai sozinho depois de 60 minutos sem uso, e quem é desativado ou muda de perfil perde o acesso na hora",
+  "Nova aba Segurança na Administração mostra como estão as senhas, as sessões e as tentativas de senha errada"
 ]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -2992,7 +3009,7 @@ window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph
             <p class="text-rose-100/70 text-xs mt-0.5 hidden sm:block">Equipe e senhas, configurações, auditoria e manutenção da planilha.</p>
           </div>
           <div class="dv-seg !bg-white/10" id="adm-abas">
-            <button data-a="usuarios" class="!text-white">Usuários</button><button data-a="personalizacao" class="!text-white"><i class="fa-solid fa-wand-magic-sparkles mr-1 text-[11px]"></i>Personalização</button><button data-a="config" class="!text-white">Configurações</button><button data-a="auditoria" class="!text-white">Auditoria</button><button data-a="manutencao" class="!text-white">Manutenção</button>
+            <button data-a="usuarios" class="!text-white">Usuários</button><button data-a="personalizacao" class="!text-white"><i class="fa-solid fa-wand-magic-sparkles mr-1 text-[11px]"></i>Personalização</button><button data-a="config" class="!text-white">Configurações</button><button data-a="seguranca" class="!text-white"><i class="fa-solid fa-shield-halved mr-1 text-[11px]"></i>Segurança</button><button data-a="auditoria" class="!text-white">Auditoria</button><button data-a="manutencao" class="!text-white">Manutenção</button>
           </div>
         </div>
       </div>
@@ -3108,6 +3125,104 @@ const solPorId = id => Store._sol.find(x => x.id === id) || null;
 const NO_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
 
 /* ----- API do Apps Script ----- */
+/* ========================= Segurança no navegador ========================= */
+/** Só deixa passar endereços web (http/https), e-mail e telefone. "javascript:", "data:" etc. viram "#". */
+function urlSegura(u) {
+  const t = String(u == null ? '' : u).trim();
+  if (!t) return '';
+  if (/^(https?:\/\/|mailto:|tel:)/i.test(t)) return t;
+  if (/^(#|\/(?!\/)|\.\/|blob:)/i.test(t)) return t;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(t)) return '#';
+  return /^[\w.-]+\.[a-z]{2,}(\/|$)/i.test(t) ? 'https://' + t : '#';
+}
+/** Rede de proteção: nenhum link ou janela abre "javascript:" ou "data:" (mesmo vindo de um dado gravado). */
+(function protegerLinks() {
+  const perigoso = h => /^\s*(javascript|vbscript|data):/i.test(String(h || '')) && !/^\s*data:(image|application\/pdf)/i.test(String(h || ''));
+  document.addEventListener('click', e => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (a && perigoso(a.getAttribute('href'))) { e.preventDefault(); e.stopImmediatePropagation(); try { toast('Link bloqueado por segurança.', 'fa-shield-halved'); } catch (x) {} return; }
+    if (a && a.target === '_blank' && !/noopener/.test(a.rel || '')) a.rel = ((a.rel || '') + ' noopener noreferrer').trim();
+  }, true);
+  const abrir = window.open;
+  window.open = function (u, alvo, opc) {
+    if (perigoso(u)) { try { toast('Link bloqueado por segurança.', 'fa-shield-halved'); } catch (x) {} return null; }
+    const w = abrir.call(window, u, alvo, opc);
+    try { if (w && alvo !== '_self' && u && !/^blob:/i.test(String(u))) w.opener = null; } catch (x) {}
+    return w;
+  };
+})();
+/** Fora do artefato, o GABDoc não aceita ser aberto dentro de outro site (evita "clickjacking"). */
+(function anticlickjacking() {
+  try {
+    if (window.top === window.self) return;
+    if (!(window.GABDOC_CONFIG && window.GABDOC_CONFIG.apiUrl)) return; // versão de demonstração (artefato) pode ficar embutida
+    const h = location.hostname;
+    if (/claude\.ai$|claudeusercontent\.com$|anthropic|^localhost$|^127\.|\.teste$/.test(h) || location.protocol === 'file:' || !h) return;
+    document.documentElement.style.display = 'none';
+    window.top.location = window.self.location.href;
+  } catch (e) { document.documentElement.style.display = 'none'; }
+})();
+/** Regras de senha (iguais às do servidor). Devolve a mensagem de erro ou ''. */
+const SENHA_MIN = 8;
+const SENHAS_COMUNS = ['12345678', '123456789', '1234567890', 'senha123', 'senha1234', 'password', 'password1', 'abc12345', 'qwerty123', 'gabdoc123', 'seduc123', 'mudar123', 'admin123', '11111111', '00000000'];
+function validarSenha(senha, usuario) {
+  senha = String(senha || '');
+  const norm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  if (senha.length < SENHA_MIN) return `A senha precisa ter pelo menos ${SENHA_MIN} caracteres.`;
+  if (senha.length > 128) return 'A senha pode ter no máximo 128 caracteres.';
+  if (!/[A-Za-zÀ-ÿ]/.test(senha) || !/\d/.test(senha)) return 'A senha precisa ter letras e números.';
+  if (SENHAS_COMUNS.includes(norm(senha)) || /^(.)\1+$/.test(senha)) return 'Essa senha é fácil demais de adivinhar. Escolha outra.';
+  const nome = norm(usuario).replace(/[^a-z0-9]/g, '');
+  if (nome.length >= 4 && norm(senha).replace(/[^a-z0-9]/g, '').includes(nome)) return 'A senha não pode conter o nome do usuário.';
+  return '';
+}
+/** Medidor de força: escreve na barra e no texto de um bloco .rec-forca. */
+function medirSenha(v, v2, el, usuario) {
+  if (!el) return;
+  let p = 0; if (v.length >= SENHA_MIN) p++; if (v.length >= 12) p++; if (/[a-z]/.test(v) && /[A-Z]/.test(v)) p++; if (/\d/.test(v)) p++; if (/[^\w\s]/.test(v)) p++;
+  const erro = v ? validarSenha(v, usuario) : '';
+  const [rot, cor, pct] = !v ? ['', 'var(--line)', 0] : erro ? [erro, '#dc2626', 18] : p <= 3 ? ['Razoável', '#d97706', 60] : ['Forte', '#16a34a', 100];
+  el.querySelector('.rec-forca-barra span').style.cssText = `width:${pct}%;background:${cor}`;
+  const dif = v2 && v !== v2;
+  el.querySelector('small').innerHTML = dif ? '<span style="color:#dc2626">As duas senhas não são iguais</span>' : rot ? `<span style="color:${cor}">${esc(rot)}</span>` : `Pelo menos ${SENHA_MIN} caracteres, com letras e números. Símbolos deixam mais forte.`;
+}
+/** Saída automática depois de um tempo sem uso (só com a planilha). */
+const Inativo = { min: 60, aviso: 60, ultimo: Date.now(), timer: null, contagem: null };
+function inatividadeMarcar() { Inativo.ultimo = Date.now(); if (Inativo.contagem) { clearInterval(Inativo.contagem); Inativo.contagem = null; const t = document.getElementById('inativo-aviso'); if (t) t.remove(); } }
+function inatividadeIniciar() {
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => document.addEventListener(ev, inatividadeMarcar, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) inatividadeChecar(); });
+  clearInterval(Inativo.timer); Inativo.timer = setInterval(inatividadeChecar, 15000);
+}
+function inatividadeChecar() {
+  if (Store.modo !== 'planilha' || !Store.sessao || Inativo.contagem) return;
+  const parado = (Date.now() - Inativo.ultimo) / 60000;
+  if (parado >= Inativo.min) { inatividadeSair(); return; }
+  if (parado >= Inativo.min - Inativo.aviso / 60) {
+    let t = Math.max(1, Math.round(Inativo.aviso - (parado - (Inativo.min - Inativo.aviso / 60)) * 60));
+    const box = document.createElement('div');
+    box.id = 'inativo-aviso'; box.className = 'inativo-aviso'; box.setAttribute('role', 'alertdialog'); box.setAttribute('aria-live', 'assertive');
+    box.innerHTML = `<i class="fa-solid fa-user-clock"></i><div><b>Você está aí?</b><p>Por segurança, o GABDoc sai sozinho em <b id="inativo-seg">${t}</b> s sem uso.</p></div><button type="button" class="btn btn-pri" onclick="inatividadeMarcar()">Continuar</button>`;
+    document.body.appendChild(box);
+    Inativo.contagem = setInterval(() => { t--; const el = document.getElementById('inativo-seg'); if (el) el.textContent = t; if (t <= 0) inatividadeSair(); }, 1000);
+  }
+}
+async function inatividadeSair() {
+  if (Inativo.contagem) { clearInterval(Inativo.contagem); Inativo.contagem = null; }
+  const t = document.getElementById('inativo-aviso'); if (t) t.remove();
+  if (!Store.sessao) return;
+  if (typeof Grav !== 'undefined' && Grav.ocupada && Grav.ocupada()) { Inativo.ultimo = Date.now() - (Inativo.min - 2) * 60000; return; } // espera terminar de salvar
+  await sair();
+  avisoLogin('Você saiu automaticamente depois de ' + Inativo.min + ' minutos sem uso.', 'aviso');
+}
+/** Apaga da memória do navegador tudo o que veio da planilha. */
+function limparDadosDaSessao() {
+  Store.sessao = null; Store.sol = []; Store.simec = []; Store.emails = []; Store.contratacoes = []; Store.nomeacoes = []; Store.portarias = []; Store.cessoes = []; Store.chefe = null; Store.agenda = []; Store.correicao = []; Store.eventos = []; Store.comunicados = []; Store.pronto = false; Store.versao = 0;
+  Store.online = [];
+  try { localStorage.removeItem('gabdoc_sessao'); } catch (e) {}
+  try { sessionStorage.clear(); } catch (e) {}
+  try { if (typeof admEstado !== 'undefined') Object.assign(admEstado, { usuarios: null, config: null, logs: null, seguranca: null, resultados: {} }); } catch (e) {}
+}
 const API = {
   url() {
     const cfg = window.GABDOC_CONFIG && window.GABDOC_CONFIG.apiUrl;
@@ -3138,6 +3253,7 @@ const API = {
     }
     if (json.status !== 'success') {
       if (json.code === 401 && action !== 'login' && action !== 'trocar_senha') { sessaoExpirada(json.message); }
+      if (json.motivo === 'trocar_senha' && Store.sessao && !document.getElementById('form-senha')) { setTimeout(() => abrirTrocaSenha(true), 0); }
       throw erroApi(json.message || 'Erro no servidor.', 'regra', json.code);
     }
     return json;
@@ -3311,6 +3427,7 @@ async function entrarPlanilha() {
     ls.set('gabdoc_sessao', JSON.stringify(Store.sessao));
     ls.set('gabdoc_ultimo_usuario', r.usuario);
     $('login-pass').value = ''; avisoLogin('');
+    inatividadeMarcar();
     atualizarIdentidade();
     if (r.trocarSenha) { abrirTrocaSenha(true, senha); return; }
     mostrarCarregando(r.usuario);
@@ -3371,18 +3488,12 @@ async function recPedir(reenviar) {
     if (reenviar && m) recContagem(+m[1]); else btn.disabled = false;
   } finally { if (!reenviar) btn.disabled = false; }
 }
-function recForca() {
-  const v = $('rec-nova').value, v2 = $('rec-nova2').value, el = $('rec-forca');
-  let p = 0; if (v.length >= 6) p++; if (v.length >= 10) p++; if (/[a-z]/.test(v) && /[A-Z]/.test(v)) p++; if (/\d/.test(v)) p++; if (/[^\w\s]/.test(v)) p++;
-  const [rot, cor, pct] = !v ? ['', 'var(--line)', 0] : v.length < 6 ? ['Muito curta: use pelo menos 6 caracteres', '#dc2626', 15] : p <= 2 ? ['Fraca', '#ea580c', 40] : p <= 3 ? ['Razoável', '#d97706', 65] : ['Forte', '#16a34a', 100];
-  el.querySelector('.rec-forca-barra span').style.cssText = `width:${pct}%;background:${cor}`;
-  const dif = v2 && v !== v2;
-  el.querySelector('small').innerHTML = dif ? '<span style="color:#dc2626">As duas senhas não são iguais</span>' : rot ? `<span style="color:${cor}">${rot}</span>` : 'Use letras maiúsculas, minúsculas, números e símbolos.';
-}
+function recForca() { medirSenha($('rec-nova').value, $('rec-nova2').value, $('rec-forca'), $('rec-user').value); }
 async function recRedefinir() {
   const usuario = $('rec-user').value, codigo = $('rec-codigo').value.replace(/\D/g, ''), nova = $('rec-nova').value;
   if (codigo.length !== 6) { $('rec-codigo').focus(); return recAviso('Digite os 6 números do código.'); }
-  if (nova.length < 6) { $('rec-nova').focus(); return recAviso('A nova senha precisa ter pelo menos 6 caracteres.'); }
+  const erroSenha = validarSenha(nova, usuario);
+  if (erroSenha) { $('rec-nova').focus(); return recAviso(erroSenha); }
   if (nova !== $('rec-nova2').value) { $('rec-nova2').focus(); return recAviso('As duas senhas não são iguais.'); }
   const btn = $('btn-rec-redef'); btn.disabled = true;
   try {
@@ -3400,8 +3511,8 @@ async function recRedefinir() {
 }
 function sessaoExpirada(msg) {
   if (!Store.sessao) return;
-  Store.sessao = null;
-  try { localStorage.removeItem('gabdoc_sessao'); } catch (e) {}
+  limparDadosDaSessao();
+  try { renderOnline(); fecharOnline(); atualizarIdentidade(); aoMudarDados(); } catch (e) {}
   mostrarLogin();
   avisoLogin(msg || 'Sua sessão expirou. Entre de novo.', 'aviso');
   carregarUsuariosPublicos();
@@ -4220,9 +4331,8 @@ async function sair() {
   ss.del('gabdoc_entrou');
   if (Store.modo === 'planilha') {
     try { if (Store.sessao) await API.post('logout', {}, 10000); } catch (e) { /* sai mesmo sem resposta */ }
-    Store.online = []; renderOnline(); fecharOnline();
-    Store.sessao = null; Store.sol = []; Store.simec = []; Store.emails = []; Store.contratacoes = []; Store.nomeacoes = []; Store.portarias = []; Store.cessoes = []; Store.chefe = null; Store.agenda = []; Store.correicao = []; Store.eventos = []; Store.comunicados = []; Store.pronto = false; Store.versao = 0;
-    try { localStorage.removeItem('gabdoc_sessao'); } catch (e) {}
+    limparDadosDaSessao();
+    renderOnline(); fecharOnline();
     atualizarIdentidade(); aoMudarDados();
     carregarUsuariosPublicos();
   }
@@ -4749,7 +4859,7 @@ function cartaoItemAg(it, conflitos) {
     if (it.sit === 'agendado') acoes.push(`<button type="button" class="ag-acao" style="--c:#0d9488" onclick="event.stopPropagation();mudarSitAgenda('${it.id}','confirmado')" title="Marcar como confirmado"><i class="fa-solid fa-circle-check"></i><span>Confirmar</span></button>`);
     if (['agendado', 'confirmado'].includes(it.sit) && it.d <= hojeISO()) acoes.push(`<button type="button" class="ag-acao" style="--c:#16a34a" onclick="event.stopPropagation();mudarSitAgenda('${it.id}','realizado')" title="Marcar como realizado"><i class="fa-solid fa-flag-checkered"></i><span>Realizado</span></button>`);
   }
-  if (it.k === 'comp' && a.link) acoes.push(`<a class="ag-acao" style="--c:#2563eb" href="${esc(a.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Abrir link da reunião"><i class="fa-solid fa-video"></i><span>Entrar</span></a>`);
+  if (it.k === 'comp' && a.link) acoes.push(`<a class="ag-acao" style="--c:#2563eb" href="${esc(urlSegura(a.link))}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Abrir link da reunião"><i class="fa-solid fa-video"></i><span>Entrar</span></a>`);
   return `<div class="ag-card ${riscado ? 'cancelado' : ''} ${conflito ? 'conflito' : ''} ${it.urgente ? 'prio' : ''}" style="--c:${it.cor}" role="button" tabindex="0" onclick="${it.abrir}" onkeydown="if(event.key==='Enter')${it.abrir}">
     ${it.urgente ? '<span class="prio-lado"><span class="prio-txt">Prioridade</span></span>' : ''}${horaItem(it)}
     <div class="min-w-0 flex-1">
@@ -6177,7 +6287,7 @@ async function editarEmailCampos(x, campos) {
 function celLinksEmail(x) {
   const ls = linksEmail(x);
   if (!ls.length) return pode('chefe:2') ? `<button type="button" class="gs-cel-bt pt-anexar" onclick="abrirFormEmail('${x.id}','links')"><i class="fa-solid fa-link"></i><span>Adicionar</span></button>` : '<span class="text-ink3">—</span>';
-  return `<span class="em-links">${ls.slice(0, 3).map(l => { const [ico, cor, nome] = tipoLink(l.url); return `<a class="gs-cel-bt em-link" style="--c:${cor}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" title="${esc(l.rot || nome)}: ${esc(l.url)}"><i class="fa-solid ${ico}"></i><span>${esc(l.rot || nome)}</span></a>`; }).join('')}${ls.length > 3 ? `<button type="button" class="gs-cel-bt em-link mais" onclick="abrirFormEmail('${x.id}','links')" title="Ver todos os links">+${ls.length - 3}</button>` : ''}</span>`;
+  return `<span class="em-links">${ls.slice(0, 3).map(l => { const [ico, cor, nome] = tipoLink(l.url); return `<a class="gs-cel-bt em-link" style="--c:${cor}" href="${esc(urlSegura(l.url))}" target="_blank" rel="noopener noreferrer" title="${esc(l.rot || nome)}: ${esc(l.url)}"><i class="fa-solid ${ico}"></i><span>${esc(l.rot || nome)}</span></a>`; }).join('')}${ls.length > 3 ? `<button type="button" class="gs-cel-bt em-link mais" onclick="abrirFormEmail('${x.id}','links')" title="Ver todos os links">+${ls.length - 3}</button>` : ''}</span>`;
 }
 const pillPriEmail = x => { const p = priEmail(x), [cor, ico] = EMAIL_PRI[p]; return `<span class="gs-pill" style="--c:${cor}"><i class="fa-solid ${ico} text-[9px]"></i>${p}</span>`; };
 
@@ -6250,7 +6360,7 @@ function renderLinksEmail() {
       <span class="em-link-ico"><i class="fa-solid ${ico}"></i></span>
       <input class="campo !h-10 w-36 sm:w-44 shrink-0" data-i="${i}" data-k="rot" value="${esc(l.rot)}" placeholder="Rótulo" oninput="FormEmail.links[${i}].rot=this.value" aria-label="Rótulo do link ${i + 1}">
       <input class="campo !h-10 flex-1 min-w-0" data-i="${i}" data-k="url" type="url" inputmode="url" value="${esc(l.url)}" placeholder="https://…" oninput="FormEmail.links[${i}].url=this.value.trim()" onchange="renderLinksEmail();marcarCamposEmail()" aria-label="Endereço do link ${i + 1}">
-      ${l.url ? `<a class="btn btn-sec !h-10 !px-3 shrink-0" href="${esc(normLink(l.url) || '#')}" target="_blank" rel="noopener noreferrer" title="Abrir"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
+      ${l.url ? `<a class="btn btn-sec !h-10 !px-3 shrink-0" href="${esc(urlSegura(normLink(l.url)) || '#')}" target="_blank" rel="noopener noreferrer" title="Abrir"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
       <button type="button" class="btn btn-sec !h-10 !px-3 shrink-0 !text-red-600" title="Remover este link" onclick="FormEmail.links.splice(${i},1);renderLinksEmail();marcarCamposEmail()"><i class="fa-solid fa-xmark"></i></button></div>`; }).join('')
     : '<p class="text-[12.5px] text-ink3">Nenhum link ainda. Use os botões abaixo.</p>';
 }
@@ -6330,7 +6440,7 @@ function renderEmails() {
     acoes: x => {
       const st = sitEmail(x), [cor, ico, curto] = EMAIL_SIT[st];
       const l1 = linksEmail(x)[0];
-      const link = l1 ? (([lico, lcor]) => `<a class="gs-ico" style="color:${lcor}" href="${esc(l1.url)}" target="_blank" rel="noopener noreferrer" title="Abrir: ${esc(l1.rot || l1.url)}"><i class="fa-solid ${lico}"></i></a>`)(tipoLink(l1.url)) : '';
+      const link = l1 ? (([lico, lcor]) => `<a class="gs-ico" style="color:${lcor}" href="${esc(urlSegura(l1.url))}" target="_blank" rel="noopener noreferrer" title="Abrir: ${esc(l1.rot || l1.url)}"><i class="fa-solid ${lico}"></i></a>`)(tipoLink(l1.url)) : '';
       return `<div class="gs-acoes-in"><button type="button" class="pub-st gs-menu-bt ${st === 'Concluído' ? 'feito' : ''}" style="--c:${cor}" title="Situação: ${esc(st)}${pode('chefe:2') ? ' · toque para mudar' : ''}" onclick="abrirMenuAcoes('emails','${x.id}',this,'status')"><i class="fa-solid ${ico}"></i><span>${curto}</span><i class="fa-solid fa-chevron-down pub-st-seta"></i></button>${link}<button type="button" class="gs-ico gs-mais" title="Mais ações" onclick="abrirMenuAcoes('emails','${x.id}',this)"><i class="fa-solid fa-ellipsis-vertical"></i></button></div>`;
     },
     menuStatus: x => [{ titulo: 'Situação · atual: ' + sitEmail(x) }].concat(Object.keys(EMAIL_SIT).map(s => ({ rot: s === sitEmail(x) ? s + '  ✓' : s, ico: EMAIL_SIT[s][1], cor: EMAIL_SIT[s][0], perm: 'chefe:2', fn: () => s === sitEmail(x) ? null : editarEmailCampos(x, { situacao: s }) }))),
@@ -6339,7 +6449,7 @@ function renderEmails() {
       const itens = [{ titulo: 'Mudar a situação para' }];
       Object.keys(EMAIL_SIT).filter(s => s !== sitEmail(x)).forEach(s => itens.push({ rot: s, ico: EMAIL_SIT[s][1], cor: EMAIL_SIT[s][0], perm: 'chefe:2', fn: () => editarEmailCampos(x, { situacao: s }) }));
       const ls = linksEmail(x);
-      if (ls.length) { itens.push({ sep: true }, { titulo: 'Abrir link' }); ls.forEach(l => { const [ico, cor, nome] = tipoLink(l.url); itens.push({ rot: l.rot || nome, ico, cor, fn: () => window.open(l.url, '_blank', 'noopener') }); }); }
+      if (ls.length) { itens.push({ sep: true }, { titulo: 'Abrir link' }); ls.forEach(l => { const [ico, cor, nome] = tipoLink(l.url); itens.push({ rot: l.rot || nome, ico, cor, fn: () => window.open(urlSegura(l.url), '_blank', 'noopener') }); }); }
       itens.push({ sep: true }, { rot: 'Abrir no formulário', ico: 'fa-pen', cor: '#64748b', fn: () => abrirFormEmail(x.id) });
       if (pode('chefe:2')) itens.push({ rot: 'Adicionar link', ico: 'fa-link', cor: '#7c3aed', fn: () => abrirFormEmail(x.id, 'links') });
       if (pode('chefe:3')) itens.push({ rot: 'Excluir', ico: 'fa-trash', cor: '#dc2626', perigo: true, fn: () => excluirEmailId(x.id) });
@@ -6611,7 +6721,7 @@ function renderCessoes() {
       { key: 'orgao', rot: 'Órgão (destino ou origem)', rotCompacto: 'Órgão', w: 230, wCompacta: 170, tipo: 'texto', editavel: true },
       { key: 'funcao', rot: 'Função no destino', w: 170, tipo: 'texto', editavel: true },
       { key: 'onus', rot: 'Ônus', w: 175, tipo: 'select', editavel: true, opcoes: () => [['', '—']].concat(Object.keys(ONUS_CES).map(k => [k, k])), render: x => x.onus ? `<span class="gs-pill" style="--c:${(ONUS_CES[x.onus] || ['#64748b'])[0]}">${esc(x.onus)}</span>` : '' },
-      { key: 'processo', rot: 'Nº do processo', w: 190, tipo: 'texto', editavel: true, render: x => x.processo ? (x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">${esc(x.processo)}</a>` : esc(x.processo)) : '' },
+      { key: 'processo', rot: 'Nº do processo', w: 190, tipo: 'texto', editavel: true, render: x => x.processo ? (x.link ? `<a href="${esc(urlSegura(x.link))}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">${esc(x.processo)}</a>` : esc(x.processo)) : '' },
       { key: 'inicio', rot: 'Período da cessão', rotCompacto: 'Período', w: 190, wCompacta: 150, tipo: 'data', editavel: true, render: celPeriodoCes },
       { key: 'autResumo', rot: 'Autorização', w: 170, wCompacta: 124, tipo: 'texto', editavel: false, render: celAutPub },
       { key: 'status', rot: 'Status', w: 190, wCompacta: 170, tipo: 'select', editavel: true, opcoes: x => Object.keys(STATUS_CES).filter(k => k !== 'Aguardando autorização' || x.status === k).map(k => [k, k]), render: x => pillStCes(x.status) },
@@ -6643,7 +6753,7 @@ function renderCessoes() {
       if (!cesFeita(x)) itens.push({ sep: true }, prioCes(x) ? { rot: 'Retirar a prioridade', ico: 'fa-flag', cor: '#64748b', perm: 'chefe:2', fn: () => editarCesCampos(x, { prioridade: '' }) } : { rot: 'Marcar como prioridade', ico: 'fa-flag', cor: '#dc2626', perm: 'chefe:2', fn: () => editarCesCampos(x, { prioridade: 'Sim' }) });
       if (!autPendente(x)) { itens.push({ sep: true }, { titulo: 'Mudar o status para' }); Object.keys(STATUS_CES).filter(s => s !== x.status && s !== 'Aguardando autorização').forEach(s => itens.push({ rot: s, ico: corCes(s)[1], cor: corCes(s)[0], perm: 'chefe:2', fn: () => editarCesCampos(x, { status: s }) })); }
       itens.push({ sep: true });
-      if (x.link) itens.push({ rot: 'Abrir o processo', ico: 'fa-arrow-up-right-from-square', cor: '#7c3aed', fn: () => window.open(x.link, '_blank', 'noopener') });
+      if (x.link) itens.push({ rot: 'Abrir o processo', ico: 'fa-arrow-up-right-from-square', cor: '#7c3aed', fn: () => window.open(urlSegura(x.link), '_blank', 'noopener') });
       if (podeEd && Utils_norm(x.status) === 'publicada') itens.push({ rot: 'Prorrogar (nova cessão a partir desta)', ico: 'fa-rotate-right', cor: '#7c3aed', fn: () => prorrogarCessao(x.id) });
       itens.push({ rot: 'Editar no formulário', ico: 'fa-pen', cor: '#64748b', perm: 'chefe:2', fn: () => abrirFormCessao(x.id) }, { rot: 'Excluir', ico: 'fa-trash', cor: '#dc2626', perm: 'chefe:3', perigo: true, fn: () => excluirCessaoId(x.id) });
       return itens;
@@ -7131,7 +7241,7 @@ function celArquivo(x, qual = 'minuta') {
 }
 function celLink(x) {
   if (!x.link) return '';
-  return `<a class="gs-cel-bt pt-link" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer" title="Abrir o processo: ${esc(x.link)}"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Abrir<span class="pt-ab-x"> processo</span></span></a>`;
+  return `<a class="gs-cel-bt pt-link" href="${esc(urlSegura(x.link))}" target="_blank" rel="noopener noreferrer" title="Abrir o processo: ${esc(x.link)}"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Abrir<span class="pt-ab-x"> processo</span></span></a>`;
 }
 const pillStatusPub = x => { const st = statusPub(x), [cor, ico] = PUB_STATUS[st]; return `<span class="gs-pill" style="--c:${cor}"><i class="fa-solid ${ico} text-[9px]"></i>${esc(st)}</span>`; };
 function celNumeroPub(x) {
@@ -7419,9 +7529,9 @@ function abrirAutPub(id, foco) {
       ${a.situacao === 'revogada' ? `<div class="aut-rev-aviso"><i class="fa-solid fa-ban"></i><div><b>Autorização cancelada por ${esc(a.revogadaPor || '—')}${a.concluidaEm ? ' em ' + dataHoraCurta(a.concluidaEm) : ''}</b><p>${a.motivo ? '“' + esc(a.motivo) + '” ' : ''}Não publicar até um novo pedido ser autorizado.</p></div></div>` : ''}
       ${E.k === 'ces' ? `<div class="aut-doc">
         <span><i class="fa-solid ${x.sentido === 'Entrada' ? 'fa-right-to-bracket' : 'fa-right-from-bracket'}"></i>${esc(x.sentido || 'Saída')}${x.orgao ? ' · ' + esc(x.orgao) : ''}</span>${x.inicio ? `<span><i class="fa-solid fa-calendar-days"></i>${fmt(x.inicio)}${x.fim ? ' a ' + fmt(x.fim) : ''}</span>` : ''}${x.onus ? `<span><i class="fa-solid fa-sack-dollar"></i>${esc(x.onus)}</span>` : ''}${x.processo ? `<span><i class="fa-solid fa-folder-open"></i>${esc(x.processo)}</span>` : ''}
-        ${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i>Abrir o processo</a>` : ''}</div>` : `<div class="aut-doc">
+        ${x.link ? `<a href="${esc(urlSegura(x.link))}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i>Abrir o processo</a>` : ''}</div>` : `<div class="aut-doc">
         ${x.processo ? `<span><i class="fa-solid fa-folder-open"></i>${esc(x.processo)}</span>` : ''}${x.setor ? `<span><i class="fa-solid fa-sitemap"></i>${esc(x.setor)}</span>` : ''}${x.prazo ? `<span><i class="fa-solid fa-hourglass-half"></i>Prazo ${fmt(x.prazo)}</span>` : ''}
-        ${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i>Abrir o processo</a>` : ''}
+        ${x.link ? `<a href="${esc(urlSegura(x.link))}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i>Abrir o processo</a>` : ''}
         ${min ? `<button type="button" onclick="verArqPortaria('${id}','minuta')"><i class="fa-solid fa-eye"></i>Ver a minuta</button><button type="button" onclick="baixarArqPortaria('${id}','${ehPdfArq(min.nome) ? 'original' : 'pdf'}',this,'minuta')"><i class="fa-solid fa-file-pdf"></i>Baixar PDF</button>` : '<span class="text-amber-700"><i class="fa-solid fa-triangle-exclamation"></i>Sem minuta anexada</span>'}
       </div>`}
       <section><p class="aut-sec-tit"><i class="fa-solid fa-user-shield"></i>Autoridades</p><ul class="aut-pessoas">${a.itens.map(linhaItem).join('')}</ul></section>
@@ -7588,7 +7698,7 @@ function ladoRevisao(x) {
         <div><dt>Prazo</dt><dd>${prazo}</dd></div>
         <div><dt>Prioridade</dt><dd>${prioPub(x) ? '<b class="text-red-600">Prioridade</b>' : 'Normal'}</dd></div>
         ${x.setor ? `<div><dt>Área</dt><dd>${esc(x.setor)}</dd></div>` : ''}
-        ${x.processo ? `<div><dt>Processo</dt><dd>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-bold">${esc(x.processo)} <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>` : esc(x.processo)}</dd></div>` : ''}
+        ${x.processo ? `<div><dt>Processo</dt><dd>${x.link ? `<a href="${esc(urlSegura(x.link))}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-bold">${esc(x.processo)} <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>` : esc(x.processo)}</dd></div>` : ''}
       </dl>
     </section>
     <section class="rev-sec">
@@ -8068,7 +8178,7 @@ function renderPortarias() {
     acoes: x => {
       const st = statusPub(x), [cor, ico] = PUB_STATUS[st];
       const curto = { 'Aguardando Publicação': 'Aguardando', 'Aguardando Autorização': 'Autorização', 'Publicado': 'Publicado', 'Devolvido Para Correção': 'Devolvido' }[st];
-      const link = x.link ? `<a class="gs-ico pub-link" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer" title="Abrir o processo: ${esc(x.link)}"><i class="fa-solid fa-link"></i></a>`
+      const link = x.link ? `<a class="gs-ico pub-link" href="${esc(urlSegura(x.link))}" target="_blank" rel="noopener noreferrer" title="Abrir o processo: ${esc(x.link)}"><i class="fa-solid fa-link"></i></a>`
         : pode('sol:2') ? `<button type="button" class="gs-ico pub-link sem" title="Sem link do processo · adicionar" onclick="abrirFormPortaria('${x.id}','link')"><i class="fa-solid fa-link-slash"></i></button>` : '<span class="gs-ico pub-link sem"><i class="fa-solid fa-link-slash"></i></span>';
       return `<div class="gs-acoes-in"><button type="button" class="pub-st gs-menu-bt ${st === 'Publicado' ? 'feito' : ''}" style="--c:${cor}" title="Status: ${esc(st)}${pode('sol:2') ? ' · toque para mudar' : ''}" onclick="abrirMenuAcoes('portarias','${x.id}',this,'status')"><i class="fa-solid ${ico}"></i><span>${curto}</span><i class="fa-solid fa-chevron-down pub-st-seta"></i></button>${link}<button type="button" class="gs-ico gs-mais" title="Mais ações" onclick="abrirMenuAcoes('portarias','${x.id}',this)"><i class="fa-solid fa-ellipsis-vertical"></i></button></div>`;
     },
@@ -8092,7 +8202,7 @@ function renderPortarias() {
         PUB_STATUS_MANUAIS.filter(s => s !== statusPub(x)).forEach(s => itens.push({ rot: s, ico: PUB_STATUS[s][1], cor: PUB_STATUS[s][0], perm: 'sol:2', fn: () => editarPortCampos(x, { status: s }) }));
       }
       itens.push({ sep: true });
-      if (x.link) itens.push({ rot: 'Abrir o processo', ico: 'fa-arrow-up-right-from-square', cor: '#7c3aed', fn: () => window.open(x.link, '_blank', 'noopener') });
+      if (x.link) itens.push({ rot: 'Abrir o processo', ico: 'fa-arrow-up-right-from-square', cor: '#7c3aed', fn: () => window.open(urlSegura(x.link), '_blank', 'noopener') });
       Object.entries(PUB_ARQS).forEach(([q, a]) => {
         const f = arqDe(x, q);
         if (f) itens.push({ rot: `${a.rot}: ver`, ico: 'fa-eye', cor: '#4f46e5', fn: () => verArqPortaria(x.id, q) });
@@ -10159,7 +10269,7 @@ function lerComunicado(id) {
   const c = (Store.comunicados || []).find(x => x.id === id); if (!c) return;
   const [sit, corSit] = comSituacao(c);
   const ref = String(c.referencia || '');
-  const refHtml = /^https?:\/\//i.test(ref) ? `<a class="text-sky-600 underline break-all" href="${esc(ref)}" target="_blank" rel="noopener">${esc(ref)}</a>` : esc(ref);
+  const refHtml = /^https?:\/\//i.test(ref) ? `<a class="text-sky-600 underline break-all" href="${esc(urlSegura(ref))}" target="_blank" rel="noopener">${esc(ref)}</a>` : esc(ref);
   abrirModal(`
     <div class="form-hero" style="background-color:#06263a;background-image:radial-gradient(600px 200px at 0% 0%, ${(PRIORIDADES_COM[c.prioridade] || PRIORIDADES_COM.Normal).cor}55, transparent 70%)">
       <div class="flex items-start gap-3">
@@ -12552,6 +12662,12 @@ function renderAdmin() {
       </form></div>`;
     return;
   }
+  if (admEstado.aba === 'seguranca') {
+    if (!admEstado.seguranca) { c.innerHTML = carregando; admCarregar('seguranca', 'admin_seguranca', {}, 'seguranca'); return; }
+    if (erro(admEstado.seguranca)) { c.innerHTML = erro(admEstado.seguranca); return; }
+    c.innerHTML = htmlSeguranca(admEstado.seguranca);
+    return;
+  }
   if (admEstado.aba === 'auditoria') {
     if (!admEstado.logs) { c.innerHTML = carregando; admCarregar('logs', 'admin_auditoria', { nivel: admEstado.logNivel, busca: admEstado.logBusca, limite: 400 }, 'logs'); return; }
     if (erro(admEstado.logs)) { c.innerHTML = erro(admEstado.logs); return; }
@@ -12594,6 +12710,49 @@ function renderAdmin() {
       '<button class="btn btn-sec" onclick="admManut(\'diagnostico\', this)">Executar diagnóstico</button><button class="btn btn-sec" onclick="admManut(\'estatisticas\', this)">Estatísticas</button>', 'diagnostico')}
   </div>`;
 }
+/* ----- Administração › Segurança ----- */
+function htmlSeguranca(g) {
+  const s = g.senhas || {}, total = (s.pbkdf2 || 0) + (s.antigo || 0);
+  const item = (ok, ico, tit, txt) => `<li class="sg-item ${ok === true ? 'ok' : ok === false ? 'atencao' : ''}"><span class="sg-ico"><i class="fa-solid ${ok === true ? 'fa-circle-check' : ok === false ? 'fa-triangle-exclamation' : ico}"></i></span><div class="min-w-0"><b>${tit}</b><p>${txt}</p></div></li>`;
+  const lista = (l, vazio) => l && l.length ? l.slice(0, 8).map(esc).join(', ') + (l.length > 8 ? ` e mais ${l.length - 8}` : '') : vazio;
+  const pct = total ? Math.round((s.pbkdf2 || 0) / total * 100) : 100;
+  return `<div class="dv-card sg-topo">
+      <span class="sg-escudo"><i class="fa-solid fa-shield-halved"></i></span>
+      <div class="min-w-0 flex-1"><h3 class="text-[16px] font-extrabold">Segurança do GABDoc</h3>
+        <p class="text-[12.5px] text-ink3">Como as senhas e os acessos estão protegidos nesta instalação (servidor ${esc(g.versao || '')}).</p></div>
+      <button class="btn btn-sec" onclick="admEstado.seguranca=null;renderAdmin()"><i class="fa-solid fa-rotate"></i>Atualizar</button>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      ${[['Senhas no formato atual', `${s.pbkdf2 || 0}/${total}`, pct === 100 ? '#16a34a' : '#d97706', 'fa-lock'], ['Sessões abertas', g.sessoesAtivas ?? '—', '#2563eb', 'fa-laptop'], ['Erros de senha (24 h)', g.falhas24h ?? '—', (g.falhas24h || 0) > 20 ? '#dc2626' : '#64748b', 'fa-user-xmark'], ['Usuários ativos', g.usuariosAtivos ?? '—', '#0f766e', 'fa-users']]
+        .map(([r, v, c, i]) => `<div class="dv-kpi" style="--c:${c}"><span class="rot"><i class="fa-solid ${i}"></i>${r}</span><span class="val">${v}</span></div>`).join('')}
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="dv-card"><div class="dv-card-topo"><div class="min-w-0"><h3><span class="dv-ico" style="--c:#16a34a"><i class="fa-solid fa-key"></i></span>Senhas</h3><p>Guardadas na aba Usuários só como hash</p></div></div>
+        <ul class="sg-lista">
+          ${item(g.naPlanilha && g.chaveSecreta, 'fa-key', 'Hash na planilha', `Coluna <b>Senha (hash)</b> da aba Usuários, protegida contra edição. ${esc(g.algoritmo || '')}. Ninguém, nem o Administrador, consegue ver a senha.`)}
+          ${item(!(s.antigo > 0), 'fa-arrows-rotate', 'Formato das senhas', s.antigo > 0 ? `${s.antigo} usuário(s) ainda no formato antigo: a senha é regravada no formato atual assim que a pessoa entrar.` : 'Todas as senhas já estão no formato atual.')}
+          ${item(!(s.sem > 0), 'fa-user-lock', 'Usuários sem senha', s.sem > 0 ? `${s.sem} usuário(s) ativo(s) ainda sem senha (não conseguem entrar).` : 'Todos os usuários ativos têm senha.')}
+          ${item(true, 'fa-list-check', 'Regras para senhas novas', `Pelo menos ${g.senhaMin || 8} caracteres, com letras e números; senhas óbvias e com o nome do usuário são recusadas.`)}
+          ${item(!(g.trocaPendente || []).length, 'fa-user-clock', 'Senha temporária pendente', (g.trocaPendente || []).length ? `Ainda precisam criar a própria senha: ${lista(g.trocaPendente)}. Até trocar, a sessão só serve para trocar a senha.` : 'Ninguém com senha temporária pendente.')}
+        </ul></div>
+      <div class="dv-card"><div class="dv-card-topo"><div class="min-w-0"><h3><span class="dv-ico" style="--c:#2563eb"><i class="fa-solid fa-door-closed"></i></span>Acessos</h3><p>Proteções de cada entrada no sistema</p></div></div>
+        <ul class="sg-lista">
+          ${item(true, 'fa-hourglass-half', 'Sessões', `Cada login vale ${g.sessaoHoras || 12} horas; o aplicativo sai sozinho depois de ${Inativo.min} minutos sem uso. O servidor guarda só o hash do token.`)}
+          ${item(true, 'fa-ban', 'Tentativas de senha', `${g.loginMax || 5} erros bloqueiam o usuário por ${g.bloqueioMin || 10} minutos; muitos erros no sistema todo freiam todas as entradas.`)}
+          ${item(true, 'fa-user-shield', 'Perfil conferido a cada ação', 'Usuário desativado ou com perfil alterado perde o acesso na hora, sem esperar a sessão vencer.')}
+          ${item(!(g.semEmail || []).length, 'fa-envelope', 'E-mail para recuperar a senha', (g.semEmail || []).length ? `Sem e-mail cadastrado (não conseguem usar "Esqueci minha senha"): ${lista(g.semEmail)}.` : 'Todos os usuários ativos têm e-mail.')}
+          ${item(g.adminsAtivos >= 1 && !g.adminsSemEmail, 'fa-crown', 'Administradores', `${g.adminsAtivos} ativo(s)${g.adminsSemEmail ? `, ${g.adminsSemEmail} sem e-mail (não recebem os pedidos de quem esqueceu a senha)` : ''}.`)}
+          ${item(g.tokenIntegracao ? null : true, 'fa-plug', 'Token de integração', g.tokenIntegracao ? 'Existe um token de integração com acesso de Administrador. Gere um novo pelo menu da planilha se ele tiver vazado.' : 'Nenhum token de integração criado.')}
+        </ul></div>
+    </div>
+    <div class="dv-card"><div class="dv-card-topo"><div class="min-w-0"><h3><span class="dv-ico" style="--c:#7c3aed"><i class="fa-solid fa-globe"></i></span>No navegador</h3><p>Proteções do aplicativo</p></div></div>
+      <ul class="sg-lista sg-lista-2">
+        ${item(true, 'fa-code', 'Textos tratados', 'Tudo o que vem da planilha é mostrado como texto (não executa código).')}
+        ${item(true, 'fa-link-slash', 'Links seguros', 'Só abrem endereços http e https; links "javascript:" são bloqueados, também no servidor.')}
+        ${item(true, 'fa-shield', 'Política de conteúdo', 'O aplicativo só carrega scripts das bibliotecas usadas, não envia o endereço da página a outros sites e não pode ser embutido em outro site.')}
+        ${item(true, 'fa-broom', 'Ao sair', 'Os dados da planilha são apagados da memória do navegador; nada da planilha fica guardado no aparelho.')}
+      </ul></div>`;
+}
 function admRecarregar() { admEstado.usuarios = null; admEstado.config = null; admEstado.logs = null; renderAdmin(); }
 async function admManut(tipo, btn, flag) {
   const R = admEstado.resultados;
@@ -12612,7 +12771,7 @@ async function admManut(tipo, btn, flag) {
       if (flag) sincronizar(true);
     } else if (tipo === 'backup' || tipo === 'backups') {
       const r = await API.post(tipo === 'backup' ? 'admin_backup' : 'admin_backups', {}, 120000);
-      R.backup = (tipo === 'backup' ? '<p class="font-semibold mb-1">Backup criado.</p>' : '') + (r.backups.length ? `<ul class="space-y-1">${r.backups.map(b => `<li><a class="text-blue-600 hover:underline" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.nome)}</a> <span class="text-ink3">· ${b.tamanhoKb} KB</span></li>`).join('')}</ul>` : 'Nenhum backup ainda.');
+      R.backup = (tipo === 'backup' ? '<p class="font-semibold mb-1">Backup criado.</p>' : '') + (r.backups.length ? `<ul class="space-y-1">${r.backups.map(b => `<li><a class="text-blue-600 hover:underline" href="${esc(urlSegura(b.url))}" target="_blank" rel="noopener">${esc(b.nome)}</a> <span class="text-ink3">· ${b.tamanhoKb} KB</span></li>`).join('')}</ul>` : 'Nenhum backup ainda.');
     } else if (tipo === 'arquivar') {
       const a = (await API.post('admin_arquivar', { simular: !!flag }, 120000)).arquivamento;
       R.arquivar = flag ? `${a.candidatas} solicitação(ões) expedidas antes de ${fmt(a.limite)} seriam arquivadas.` : `<span class="chip" style="--c:#16a34a">${a.movidas} movida(s) para a aba Arquivo</span>`;
@@ -12633,7 +12792,7 @@ async function admManut(tipo, btn, flag) {
       R.diagnostico = `<p class="mb-1">Backend ${esc(r.versao)}</p><ul class="space-y-0.5">${r.diagnostico.map(t => `<li>${t.ok ? '<span style="color:var(--ok)">✔</span>' : '<span style="color:var(--urg)">✖</span>'} <b>${esc(t.teste)}</b> · ${esc(t.detalhe)} <span class="text-ink3">(${t.ms} ms)</span></li>`).join('')}</ul>`;
     } else if (tipo === 'estatisticas') {
       const e = (await API.post('admin_estatisticas', {})).estatisticas;
-      R.diagnostico = `<ul class="space-y-0.5"><li>Planilha: <a class="text-blue-600 hover:underline" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.planilha)}</a></li>${Object.keys(e.linhas).map(k => `<li>${esc(k)}: <b>${e.linhas[k]}</b> linhas</li>`).join('')}<li>Sessões ativas: <b>${e.sessoesAtivas}</b></li><li>Versão dos dados: ${e.dataVersion}</li><li>Fuso: ${esc(e.fuso)}</li></ul>`;
+      R.diagnostico = `<ul class="space-y-0.5"><li>Planilha: <a class="text-blue-600 hover:underline" href="${esc(urlSegura(e.url))}" target="_blank" rel="noopener">${esc(e.planilha)}</a></li>${Object.keys(e.linhas).map(k => `<li>${esc(k)}: <b>${e.linhas[k]}</b> linhas</li>`).join('')}<li>Sessões ativas: <b>${e.sessoesAtivas}</b></li><li>Versão dos dados: ${e.dataVersion}</li><li>Fuso: ${esc(e.fuso)}</li></ul>`;
     }
     },
     aoOk: fim,
@@ -12649,7 +12808,7 @@ function admFormUsuario(i) {
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <label class="sm:col-span-2"><span class="rotulo">Nome *</span><div class="relative"><i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-ink3 text-xs"></i><input class="campo w-full !pl-8" id="u-nome" required value="${esc(u ? u.usuario : '')}" placeholder="Como a pessoa vai entrar"></div></label>
         <label><span class="rotulo">E-mail</span><div class="relative"><i class="fa-solid fa-at absolute left-3 top-1/2 -translate-y-1/2 text-ink3 text-xs"></i><input class="campo w-full !pl-8" type="email" id="u-email" value="${esc(u ? u.email || '' : '')}" placeholder="opcional"></div></label>
-        <label><span class="rotulo">${u ? 'Nova senha (em branco mantém)' : 'Senha inicial'}</span><div class="relative"><i class="fa-solid fa-key absolute left-3 top-1/2 -translate-y-1/2 text-ink3 text-xs"></i><input class="campo w-full !pl-8" type="password" id="u-senha" autocomplete="new-password" minlength="6" placeholder="mínimo 6 caracteres"></div></label>
+        <label><span class="rotulo">${u ? 'Nova senha (em branco mantém)' : 'Senha inicial'}</span><div class="relative"><i class="fa-solid fa-key absolute left-3 top-1/2 -translate-y-1/2 text-ink3 text-xs"></i><input class="campo w-full !pl-8" type="password" id="u-senha" autocomplete="new-password" minlength="8" maxlength="128" placeholder="mínimo 6 caracteres"></div></label>
       </div>
       <div><p class="rotulo">Perfil: o que esta pessoa vê e pode fazer</p>
         <div class="adm-pf-ops" id="u-perfis">${perfis.map(pn => { const pf = perfilDe(pn), adm = pn === 'Administrador'; const vis = adm ? AREAS_PERFIL.length : pf ? AREAS_PERFIL.filter(([a]) => (pf.areas[a] ?? 1) > 0).length : 0, ed = adm ? AREAS_PERFIL.length : pf ? AREAS_PERFIL.filter(([a]) => (pf.areas[a] ?? 1) >= 2).length : 0;
@@ -12674,7 +12833,7 @@ async function admSalvarUsuario(i) {
   const dados = { usuarioOriginal: u ? u.usuario : '', usuario: $('u-nome').value.trim(), perfil: $('u-perfil').value, email: $('u-email').value.trim(), senha: $('u-senha').value, ativo: $('u-ativo').checked, exigirTroca: $('u-troca').checked };
   if (!dados.usuario) { toast('Informe o nome do usuário.', 'fa-triangle-exclamation'); return; }
   if (dados.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dados.email)) { toast('E-mail inválido.', 'fa-triangle-exclamation'); return; }
-  if (dados.senha && dados.senha.length < 6) { toast('A senha precisa ter pelo menos 6 caracteres.', 'fa-triangle-exclamation'); return; }
+  if (dados.senha) { const erroSenha = validarSenha(dados.senha, dados.usuario); if (erroSenha) { toast(erroSenha, 'fa-triangle-exclamation'); return; } }
   fecharModal();
   tarefaGrav({ rotulo: u ? 'Usuário atualizado' : 'Novo usuário', detalhe: `${dados.usuario} · ${dados.perfil}`, icone: 'fa-user-pen',
     executar: () => API.post('admin_salvar_usuario', dados, 60000),
@@ -12730,11 +12889,12 @@ async function copiarTexto(id) {
 /* ========================= Troca de senha ========================= */
 function abrirTrocaSenha(obrigatoria, senhaAtual) {
   abrirModal(`
-    <div class="modal-topo"><div><h3 class="text-[17px] font-bold">${obrigatoria ? 'Crie sua senha' : 'Alterar minha senha'}</h3><p class="text-[12.5px] text-ink3">${obrigatoria ? 'Este é seu primeiro acesso (ou sua senha foi redefinida). Escolha uma senha pessoal.' : 'Mínimo de 6 caracteres.'}</p></div>${obrigatoria ? '' : '<button class="text-ink3 hover:text-ink p-1" onclick="fecharModal()" aria-label="Fechar"><i class="fa-solid fa-xmark text-lg"></i></button>'}</div>
+    <div class="modal-topo"><div><h3 class="text-[17px] font-bold">${obrigatoria ? 'Crie sua senha' : 'Alterar minha senha'}</h3><p class="text-[12.5px] text-ink3">${obrigatoria ? 'Este é seu primeiro acesso (ou sua senha foi redefinida). Escolha uma senha pessoal.' : `Pelo menos ${SENHA_MIN} caracteres, com letras e números.`}</p></div>${obrigatoria ? '' : '<button class="text-ink3 hover:text-ink p-1" onclick="fecharModal()" aria-label="Fechar"><i class="fa-solid fa-xmark text-lg"></i></button>'}</div>
     <form class="modal-corpo space-y-3" id="form-senha" onsubmit="event.preventDefault();salvarNovaSenha(${obrigatoria ? 'true' : 'false'})">
       <label class="block ${senhaAtual ? 'hidden' : ''}"><span class="rotulo">Senha atual</span><input class="campo w-full" type="password" id="s-atual" autocomplete="current-password" value="${esc(senhaAtual || '')}"></label>
-      <label class="block"><span class="rotulo">Nova senha</span><input class="campo w-full" type="password" id="s-nova" autocomplete="new-password" minlength="6" required></label>
-      <label class="block"><span class="rotulo">Repita a nova senha</span><input class="campo w-full" type="password" id="s-nova2" autocomplete="new-password" minlength="6" required></label>
+      <label class="block"><span class="rotulo">Nova senha</span><input class="campo w-full" type="password" id="s-nova" autocomplete="new-password" minlength="8" maxlength="128" required oninput="$('s-aviso').classList.add('hidden');medirSenha(this.value,$('s-nova2').value,$('s-forca'),Store.sessao&&Store.sessao.usuario)"></label>
+      <label class="block"><span class="rotulo">Repita a nova senha</span><input class="campo w-full" type="password" id="s-nova2" autocomplete="new-password" minlength="8" maxlength="128" required oninput="$('s-aviso').classList.add('hidden');medirSenha($('s-nova').value,this.value,$('s-forca'),Store.sessao&&Store.sessao.usuario)"></label>
+      <div class="rec-forca" id="s-forca"><span class="rec-forca-barra"><span></span></span><small>Pelo menos ${SENHA_MIN} caracteres, com letras e números. Símbolos deixam mais forte.</small></div>
       <p id="s-aviso" class="text-[12.5px] font-semibold hidden" style="color:var(--urg)"></p>
     </form>
     <div class="modal-rodape">${obrigatoria ? '<button class="btn btn-sec" onclick="fecharModal();sair()">Sair</button>' : '<button class="btn btn-sec" onclick="fecharModal()">Cancelar</button>'}<button class="btn btn-pri" type="submit" form="form-senha" id="btn-s-salvar"><i class="fa-solid fa-check"></i>Salvar senha</button></div>`, obrigatoria ? 'senha-obrigatoria' : 'senha');
@@ -12742,7 +12902,8 @@ function abrirTrocaSenha(obrigatoria, senhaAtual) {
 async function salvarNovaSenha(obrigatoria) {
   const aviso = m => { const el = $('s-aviso'); el.textContent = m; el.classList.remove('hidden'); };
   const atual = $('s-atual').value, nova = $('s-nova').value;
-  if (nova.length < 6) return aviso('A nova senha precisa ter pelo menos 6 caracteres.');
+  const erroSenha = validarSenha(nova, Store.sessao && Store.sessao.usuario);
+  if (erroSenha) return aviso(erroSenha);
   if (nova !== $('s-nova2').value) return aviso('As duas senhas não são iguais.');
   const btn = $('btn-s-salvar'); btn.disabled = true;
   try {
@@ -13152,6 +13313,7 @@ iniciarJanela();
 iniciarAvisoAtualizacao();
 aplicarPersonalizacao({});
 aplicarGrupos();
+inatividadeIniciar();
 iniciarStore().then(abrirAtalhoInicial);
 </script>
 
