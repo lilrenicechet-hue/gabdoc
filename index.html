@@ -17,7 +17,34 @@
 // =====================================================================
 window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph4ZNQYIb9gwZoNombjmQCgStbbE16FtP7GAtpxmNKebL9MFmeD6Oh_dzzAVf3rLg/exec" };
 </script>
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.inativo-aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 300; display: flex; align-items: center; gap: 14px; max-width: min(520px, calc(100vw - 32px)); padding: 14px 16px; border-radius: 16px; background: var(--card); color: var(--ink); border: 1px solid color-mix(in srgb, #d97706 45%, var(--line)); box-shadow: 0 18px 40px -12px rgba(15, 23, 42, .45); }
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.ap-topo-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-size: 17px; background: linear-gradient(135deg, #14b8a6, #0f766e); flex-shrink: 0; }
+.ap-nota { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; color: var(--ink2); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card2); margin: 0; }
+.ap-nota i { margin-top: 2px; }
+.ap-nota-alerta { border-color: color-mix(in srgb, #d97706 45%, var(--line)); background: color-mix(in srgb, #d97706 7%, var(--card)); } .ap-nota-alerta i { color: #d97706; }
+.ap-nota-perigo { border-color: color-mix(in srgb, #dc2626 45%, var(--line)); background: color-mix(in srgb, #dc2626 7%, var(--card)); color: var(--ink); } .ap-nota-perigo i { color: #dc2626; }
+.ap-sec-tit { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.ap-sec-tit h4 { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; color: var(--ink); margin: 0; }
+.ap-sec-tit h4 i { color: var(--ink3); } .ap-sec-tit h4 span { font-size: 11px; font-weight: 700; color: var(--ink3); background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; }
+.ap-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ap-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); flex-wrap: wrap; }
+.ap-item.atual { border-color: color-mix(in srgb, #0f766e 45%, var(--line)); background: color-mix(in srgb, #0f766e 6%, var(--card)); }
+.ap-item b { font-size: 13.5px; color: var(--ink); } .ap-item small { display: block; font-size: 12px; color: var(--ink3); margin-top: 1px; }
+.ap-ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; font-size: 16px; color: #0f766e; background: color-mix(in srgb, #0f766e 12%, transparent); }
+.ap-ico-sec { color: var(--ink3); background: var(--card2); }
+.ap-tag { margin-left: 8px; font-size: 10.5px; font-weight: 800; color: #fff; background: #0f766e; border-radius: 999px; padding: 1px 8px; vertical-align: 1px; }
+.ap-tag-on { background: #2563eb; }
+.cp-card.critico { border-color: color-mix(in srgb, #dc2626 50%, var(--line)); box-shadow: 0 0 0 2px color-mix(in srgb, #dc2626 18%, transparent); }
+.cp-item { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: var(--card2); }
+.cp-item.critico { border-color: color-mix(in srgb, #dc2626 45%, var(--line)); background: color-mix(in srgb, #dc2626 5%, var(--card)); }
+.cp-item.atencao { border-color: color-mix(in srgb, #d97706 45%, var(--line)); }
+.cp-cab { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.cp-cab b { font-size: 13.5px; color: var(--ink); } .cp-cab small { display: block; font-size: 12px; color: var(--ink3); overflow-wrap: anywhere; }
+.cp-ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); flex-shrink: 0; }
+.cp-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; color: var(--c); background: color-mix(in srgb, var(--c) 11%, transparent); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); border-radius: 999px; padding: 3px 10px; }
+.cp-lin { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; font-size: 12.5px; padding: 4px 0; } .cp-lin > span { color: var(--ink3); font-weight: 600; }
+.cp-lin > div { display: flex; flex-wrap: wrap; gap: 4px; }
+.cp-pessoa { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--ink2); overflow-wrap: anywhere; }
+.inativo-aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 300; display: flex; align-items: center; gap: 14px; max-width: min(520px, calc(100vw - 32px)); padding: 14px 16px; border-radius: 16px; background: var(--card); color: var(--ink); border: 1px solid color-mix(in srgb, #d97706 45%, var(--line)); box-shadow: 0 18px 40px -12px rgba(15, 23, 42, .45); }
 .inativo-aviso > i { font-size: 22px; color: #d97706; }
 .inativo-aviso p { font-size: 12.5px; color: var(--ink2); margin: 2px 0 0; }
 .sg-topo { display: flex; align-items: center; gap: 14px; }
@@ -64,12 +91,11 @@ window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph
 <title>GABDoc - Assessoria de Secretária</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#0f172a">
-<meta name="gabdoc-versao" content="1.76.0">
+<meta name="gabdoc-versao" content="1.77.0">
 <script type="application/json" id="gabdoc-novidades">[
-  "Segurança: as senhas agora ficam na própria planilha, na aba Usuários, só como hash (PBKDF2 com sal e chave secreta do servidor); ninguém consegue ver a senha",
-  "Senhas novas precisam ter pelo menos 8 caracteres, com letras e números; quem tem senha temporária só usa o sistema depois de trocar",
-  "O GABDoc sai sozinho depois de 60 minutos sem uso, e quem é desativado ou muda de perfil perde o acesso na hora",
-  "Nova aba Segurança na Administração mostra como estão as senhas, as sessões e as tentativas de senha errada"
+  "Meus aparelhos: no ícone ao lado do seu nome, veja onde a sua conta está conectada e desconecte o que não reconhecer",
+  "Aviso de acesso novo: quando a conta entra de um aparelho que nunca usou, chega um e-mail para a pessoa",
+  "Administração › Segurança agora confere o compartilhamento da planilha e da pasta de backups no Google Drive, com o botão Deixar restrito e aviso diário por e-mail se ficar aberta por link"
 ]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -2537,7 +2563,7 @@ window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph
       </div>
       <div class="sb-bts flex items-center flex-shrink-0">
         <button type="button" id="btn-tema" onclick="alternarTema()" class="text-gray-400 hover:text-amber-300 p-2 rounded-lg hover:bg-gray-800" title="Alternar tema" aria-label="Alternar tema claro/escuro"><i id="ico-tema" class="fa-solid fa-moon"></i></button>
-        <button onclick="abrirTrocaSenha(false)" id="btn-senha" title="Alterar minha senha" aria-label="Alterar minha senha" class="hidden text-gray-400 hover:text-blue-300 p-2 rounded-lg hover:bg-gray-800"><i class="fa-solid fa-key"></i></button>
+        <button onclick="abrirAparelhos()" id="btn-aparelhos" title="Meus aparelhos" aria-label="Meus aparelhos" class="hidden text-gray-400 hover:text-teal-300 p-2 rounded-lg hover:bg-gray-800"><i class="fa-solid fa-laptop-code"></i></button><button onclick="abrirTrocaSenha(false)" id="btn-senha" title="Alterar minha senha" aria-label="Alterar minha senha" class="hidden text-gray-400 hover:text-blue-300 p-2 rounded-lg hover:bg-gray-800"><i class="fa-solid fa-key"></i></button>
         <button onclick="sair()" title="Sair" aria-label="Sair" class="text-gray-400 hover:text-red-400 p-2 rounded-lg hover:bg-gray-800"><i class="fa-solid fa-power-off"></i></button>
       </div>
     </div>
@@ -3422,7 +3448,7 @@ async function entrarPlanilha() {
   if (!senha) return avisoLogin('Digite a sua senha.');
   const btn = $('btn-login-planilha'); btn.disabled = true; $('btn-login-texto').textContent = 'Verificando…';
   try {
-    const r = await API.post('login', { usuario, senha }, 30000);
+    const r = await API.post('login', { usuario, senha, aparelho: aparelhoAtual() }, 30000);
     Store.sessao = { token: r.sessao, exp: Number(r.expira), usuario: r.usuario, perfil: r.perfil, permissoes: r.permissoes, admin: !!r.admin, api: API.url() };
     ls.set('gabdoc_sessao', JSON.stringify(Store.sessao));
     ls.set('gabdoc_ultimo_usuario', r.usuario);
@@ -3934,6 +3960,7 @@ function atualizarIdentidade() {
   $('link-conexao').classList.toggle('hidden', NO_CLAUDE);
   $('nav-conexao').classList.toggle('hidden', NO_CLAUDE);
   $('btn-senha').classList.toggle('hidden', !(planilha && Store.sessao));
+  $('btn-aparelhos').classList.toggle('hidden', !(planilha && Store.sessao));
   const admin = planilha && Store.sessao && Store.sessao.admin;
   $('nav-admin').classList.toggle('hidden', !admin);
   if (!admin && abaAtual === 'admin') irPara('painel');
@@ -12726,6 +12753,7 @@ function htmlSeguranca(g) {
       ${[['Senhas no formato atual', `${s.pbkdf2 || 0}/${total}`, pct === 100 ? '#16a34a' : '#d97706', 'fa-lock'], ['Sessões abertas', g.sessoesAtivas ?? '—', '#2563eb', 'fa-laptop'], ['Erros de senha (24 h)', g.falhas24h ?? '—', (g.falhas24h || 0) > 20 ? '#dc2626' : '#64748b', 'fa-user-xmark'], ['Usuários ativos', g.usuariosAtivos ?? '—', '#0f766e', 'fa-users']]
         .map(([r, v, c, i]) => `<div class="dv-kpi" style="--c:${c}"><span class="rot"><i class="fa-solid ${i}"></i>${r}</span><span class="val">${v}</span></div>`).join('')}
     </div>
+    ${htmlCompartilhamento(g.compartilhamento)}
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <div class="dv-card"><div class="dv-card-topo"><div class="min-w-0"><h3><span class="dv-ico" style="--c:#16a34a"><i class="fa-solid fa-key"></i></span>Senhas</h3><p>Guardadas na aba Usuários só como hash</p></div></div>
         <ul class="sg-lista">
@@ -12739,6 +12767,7 @@ function htmlSeguranca(g) {
         <ul class="sg-lista">
           ${item(true, 'fa-hourglass-half', 'Sessões', `Cada login vale ${g.sessaoHoras || 12} horas; o aplicativo sai sozinho depois de ${Inativo.min} minutos sem uso. O servidor guarda só o hash do token.`)}
           ${item(true, 'fa-ban', 'Tentativas de senha', `${g.loginMax || 5} erros bloqueiam o usuário por ${g.bloqueioMin || 10} minutos; muitos erros no sistema todo freiam todas as entradas.`)}
+          ${item(true, 'fa-laptop-code', 'Aviso de acesso novo', 'Quando uma conta entra de um aparelho que nunca usou, a pessoa recebe um e-mail. Em "Meus aparelhos" (ícone ao lado do nome) ela vê onde está conectada e desconecta o que não reconhece.')}
           ${item(true, 'fa-user-shield', 'Perfil conferido a cada ação', 'Usuário desativado ou com perfil alterado perde o acesso na hora, sem esperar a sessão vencer.')}
           ${item(!(g.semEmail || []).length, 'fa-envelope', 'E-mail para recuperar a senha', (g.semEmail || []).length ? `Sem e-mail cadastrado (não conseguem usar "Esqueci minha senha"): ${lista(g.semEmail)}.` : 'Todos os usuários ativos têm e-mail.')}
           ${item(g.adminsAtivos >= 1 && !g.adminsSemEmail, 'fa-crown', 'Administradores', `${g.adminsAtivos} ativo(s)${g.adminsSemEmail ? `, ${g.adminsSemEmail} sem e-mail (não recebem os pedidos de quem esqueceu a senha)` : ''}.`)}
@@ -12752,6 +12781,41 @@ function htmlSeguranca(g) {
         ${item(true, 'fa-shield', 'Política de conteúdo', 'O aplicativo só carrega scripts das bibliotecas usadas, não envia o endereço da página a outros sites e não pode ser embutido em outro site.')}
         ${item(true, 'fa-broom', 'Ao sair', 'Os dados da planilha são apagados da memória do navegador; nada da planilha fica guardado no aparelho.')}
       </ul></div>`;
+}
+function htmlCompartilhamento(c) {
+  if (!c) return '';
+  const cor = { critico: '#dc2626', atencao: '#d97706', ok: '#16a34a' };
+  const tit = { critico: 'Aberto por link: qualquer pessoa com o link vê os dados', atencao: 'Vale conferir quem tem acesso', ok: 'Acesso restrito às pessoas adicionadas' };
+  const pessoas = (l, n) => l && l.length ? l.slice(0, 6).map(e => `<span class="cp-pessoa">${esc(e)}</span>`).join('') + ((n || l.length) > 6 ? `<span class="cp-pessoa">+${(n || l.length) - 6}</span>` : '') : '<span class="text-ink3">ninguém</span>';
+  const item = i => `<div class="cp-item ${i.nivel}">
+      <div class="cp-cab"><span class="cp-ico" style="--c:${cor[i.nivel]}"><i class="fa-solid ${i.tipo === 'planilha' ? 'fa-table' : 'fa-folder'}"></i></span>
+        <div class="min-w-0 flex-1"><b>${i.tipo === 'planilha' ? 'Planilha' : 'Pasta de backups'}</b><small>${esc(i.nome)}${i.dono ? ' · dono: ' + esc(i.dono) : ''}</small></div>
+        <span class="cp-badge" style="--c:${cor[i.nivel]}"><i class="fa-solid ${i.nivel === 'ok' ? 'fa-lock' : 'fa-lock-open'}"></i>${esc(i.acessoRotulo)}${/ANYONE|DOMAIN/.test(i.acesso) ? (i.permissao === 'EDIT' ? ' · pode editar' : i.permissao === 'COMMENT' ? ' · pode comentar' : ' · pode ver') : ''}</span></div>
+      <div class="cp-lin"><span>Editores</span><div>${pessoas(i.editores)}</div></div>
+      <div class="cp-lin"><span>Leitores</span><div>${pessoas(i.leitores, i.totalLeitores)}</div></div>
+      <div class="flex flex-wrap gap-2 mt-2">${i.url ? `<a class="btn btn-sec !h-9" href="${esc(urlSegura(i.url))}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i>Abrir no Drive</a>` : ''}
+        ${i.acesso !== 'PRIVATE' ? `<button type="button" class="btn !h-9 text-white" style="background:#dc2626" onclick="admRestringir(this,'${esc(i.tipo)}')"><i class="fa-solid fa-lock"></i>Deixar restrito</button>` : ''}</div>
+    </div>`;
+  return `<div class="dv-card cp-card ${c.nivel}">
+    <div class="dv-card-topo"><div class="min-w-0"><h3><span class="dv-ico" style="--c:${cor[c.nivel] || '#64748b'}"><i class="fa-brands fa-google-drive"></i></span>Compartilhamento no Google Drive</h3>
+      <p>${esc(tit[c.nivel] || '')} · conferido ${esc(quandoRel(c.verificadoEm))}. A conferência roda também todo dia e avisa os Administradores por e-mail.</p></div>
+      <button type="button" class="btn btn-sec !h-9" onclick="admVerificarCompart(this)"><i class="fa-solid fa-rotate"></i>Verificar de novo</button></div>
+    ${c.erro ? `<p class="ap-nota ap-nota-alerta"><i class="fa-solid fa-triangle-exclamation"></i>${esc(c.erro)}</p>` : ''}
+    ${c.nivel === 'critico' ? `<p class="ap-nota ap-nota-perigo"><i class="fa-solid fa-circle-exclamation"></i>Quem tiver o link vê todos os dados da planilha sem passar pelo login do GABDoc (nem pelas permissões de cada perfil). "Deixar restrito" tira o acesso por link; quem foi adicionado por e-mail continua.</p>` : ''}
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${(c.itens || []).map(item).join('')}</div>
+    <p class="text-[12px] text-ink3 mt-2"><i class="fa-solid fa-circle-info mr-1"></i>Editores da planilha também veem a aba Usuários. Deixe como editores só quem cuida da planilha; a equipe usa o GABDoc.</p>
+  </div>`;
+}
+async function admVerificarCompart(btn) {
+  btn.disabled = true;
+  try { const r = await API.post('admin_compartilhamento', {}); admEstado.seguranca = Object.assign({}, admEstado.seguranca, { compartilhamento: r.compartilhamento }); renderAdmin(); }
+  catch (e) { toast(e.message, 'fa-triangle-exclamation'); btn.disabled = false; }
+}
+async function admRestringir(btn, tipo) {
+  if (!btn.dataset.conf) { btn.dataset.conf = '1'; btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>Confirmar: tirar o acesso por link'; return; }
+  btn.disabled = true;
+  try { const r = await API.post('admin_compartilhamento', { restringir: tipo }); toast('Acesso por link removido.', 'fa-lock'); admEstado.seguranca = Object.assign({}, admEstado.seguranca, { compartilhamento: r.compartilhamento }); renderAdmin(); }
+  catch (e) { toast(e.message, 'fa-triangle-exclamation'); btn.disabled = false; }
 }
 function admRecarregar() { admEstado.usuarios = null; admEstado.config = null; admEstado.logs = null; renderAdmin(); }
 async function admManut(tipo, btn, flag) {
@@ -12886,6 +12950,80 @@ async function copiarTexto(id) {
   catch (e) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Texto selecionado: use Ctrl+C.', 'fa-i-cursor'); }
 }
 
+/* ========================= Meus aparelhos ========================= */
+/** Identificador aleatório deste navegador (fica só aqui) e um nome legível para a lista. */
+function aparelhoAtual() {
+  let id = '';
+  try { id = localStorage.getItem('gabdoc_aparelho') || ''; } catch (e) {}
+  if (!/^[a-f0-9]{32}$/.test(id)) {
+    const b = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(b) : b.forEach((_, i) => { b[i] = Math.random() * 256 | 0; });
+    id = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+    try { localStorage.setItem('gabdoc_aparelho', id); } catch (e) {}
+  }
+  return { id, nome: nomeAparelho() };
+}
+function nomeAparelho(ua = navigator.userAgent || '') {
+  const nav = /Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /Firefox\/|FxiOS/.test(ua) ? 'Firefox' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Navegador';
+  const so = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(ua) ? 'Android' : /CrOS/.test(ua) ? 'Chromebook' : /Windows/.test(ua) ? 'Windows' : /Mac OS X|Macintosh/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : '';
+  let app = false; try { app = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) {}
+  return [nav, so].filter(Boolean).join(' · ') + (app ? ' (aplicativo)' : '');
+}
+const icoAparelho = n => /iPhone|Android/.test(n) ? 'fa-mobile-screen-button' : /iPad/.test(n) ? 'fa-tablet-screen-button' : /Mac|Windows|Linux|Chromebook/.test(n) ? 'fa-laptop' : 'fa-display';
+function quandoRel(ts) {
+  const d = new Date(ts), min = Math.round((Date.now() - d) / 60000);
+  if (!ts || isNaN(d)) return '—';
+  if (min < 2) return 'agora';
+  if (min < 60) return `há ${min} min`;
+  if (min < 24 * 60) return `há ${Math.round(min / 60)} h`;
+  return fmtHora(ts);
+}
+async function abrirAparelhos(dados) {
+  if (!dados) {
+    abrirModal(`<div class="modal-topo"><div><h3 class="text-[17px] font-bold">Meus aparelhos</h3><p class="text-[12.5px] text-ink3">Onde a sua conta está conectada</p></div><button class="text-ink3 hover:text-ink p-1" onclick="fecharModal()" aria-label="Fechar"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+      <div class="modal-corpo">${vazio('fa-circle-notch fa-spin', 'Carregando…', 'Consultando as sessões.')}</div>`, 'aparelhos');
+    try { dados = await API.post('meus_aparelhos', {}); } catch (e) { if (modalAberto && modalAberto.tipo === 'aparelhos') document.querySelector('#modal-raiz .modal-corpo').innerHTML = vazio('fa-triangle-exclamation', 'Não foi possível carregar', esc(e.message)); return; }
+    if (!(modalAberto && modalAberto.tipo === 'aparelhos')) return;
+  }
+  const ses = dados.sessoes || [], con = dados.conhecidos || [];
+  const outros = ses.filter(x => !x.atual).length;
+  const linhaSes = x => `<li class="ap-item ${x.atual ? 'atual' : ''}">
+      <span class="ap-ico"><i class="fa-solid ${icoAparelho(x.nome)}"></i></span>
+      <div class="min-w-0 flex-1"><b>${esc(x.nome)}</b>${x.atual ? '<span class="ap-tag">Este aparelho</span>' : ''}
+        <small>Entrou ${esc(fmtHora(x.desde))} · usado ${esc(quandoRel(x.uso))}</small></div>
+      ${x.atual ? '' : `<button type="button" class="btn btn-sec !h-9 !text-red-600" onclick="encerrarAparelho(this,'${esc(x.id)}')"><i class="fa-solid fa-right-from-bracket"></i>Desconectar</button>`}
+    </li>`;
+  const linhaCon = x => `<li class="ap-item">
+      <span class="ap-ico ap-ico-sec"><i class="fa-solid ${icoAparelho(x.nome)}"></i></span>
+      <div class="min-w-0 flex-1"><b>${esc(x.nome)}</b>${x.conectado ? '<span class="ap-tag ap-tag-on">conectado</span>' : ''}
+        <small>1º acesso ${esc(fmtHora(x.primeiro))} · último ${esc(quandoRel(x.ultimo))}</small></div>
+      <button type="button" class="btn btn-sec !h-9" title="Na próxima vez que entrar por ele, você recebe o aviso de acesso novo" onclick="esquecerAparelho(this,'${esc(x.id)}')"><i class="fa-solid fa-eraser"></i>Esquecer</button>
+    </li>`;
+  const html = `<div class="modal-topo"><div class="flex items-center gap-3"><span class="ap-topo-ico"><i class="fa-solid fa-laptop-code"></i></span><div><h3 class="text-[17px] font-bold">Meus aparelhos</h3><p class="text-[12.5px] text-ink3">Onde a sua conta está conectada agora e de onde ela já entrou</p></div></div><button class="text-ink3 hover:text-ink p-1" onclick="fecharModal()" aria-label="Fechar"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+    <div class="modal-corpo space-y-4">
+      ${dados.temEmail ? `<p class="ap-nota"><i class="fa-solid fa-envelope-circle-check" style="color:#0f766e"></i>Quando a sua conta entrar de um aparelho novo, você recebe um aviso por e-mail.</p>`
+        : `<p class="ap-nota ap-nota-alerta"><i class="fa-solid fa-triangle-exclamation"></i>Você não tem e-mail cadastrado, então não recebe o aviso de acesso novo. Peça ao Administrador para cadastrar o seu e-mail.</p>`}
+      <section><div class="ap-sec-tit"><h4><i class="fa-solid fa-signal"></i>Conectados agora <span>${ses.length}</span></h4>
+        ${outros ? `<button type="button" class="btn btn-sec !h-9 !text-red-600" onclick="encerrarAparelho(this,'',true)"><i class="fa-solid fa-power-off"></i>Desconectar todos os outros</button>` : ''}</div>
+        <ul class="ap-lista">${ses.map(linhaSes).join('') || '<li class="text-[12.5px] text-ink3">Nenhuma sessão aberta.</li>'}</ul></section>
+      <section><div class="ap-sec-tit"><h4><i class="fa-solid fa-clock-rotate-left"></i>Aparelhos que já entraram <span>${con.length}</span></h4></div>
+        <ul class="ap-lista">${con.map(linhaCon).join('') || '<li class="text-[12.5px] text-ink3">Nenhum aparelho registrado ainda.</li>'}</ul></section>
+      <p class="text-[12px] text-ink3"><i class="fa-solid fa-circle-info mr-1"></i>Não reconhece algum? Desconecte-o e <button type="button" class="underline font-semibold text-blue-600" onclick="fecharModal();abrirTrocaSenha(false)">troque a sua senha</button>. Trocar a senha também desconecta todos os outros aparelhos.</p>
+    </div>
+    <div class="modal-rodape"><button class="btn btn-sec" onclick="abrirAparelhos()"><i class="fa-solid fa-rotate"></i>Atualizar</button><button class="btn btn-pri" onclick="fecharModal()">Fechar</button></div>`;
+  if (modalAberto && modalAberto.tipo === 'aparelhos') { const m = document.querySelector('#modal-raiz .modal'); if (m) { m.innerHTML = html; m.classList.add('modal-largo'); return; } }
+  abrirModal(html, 'aparelhos'); const m = document.querySelector('#modal-raiz .modal'); if (m) m.classList.add('modal-largo');
+}
+async function encerrarAparelho(btn, id, todos) {
+  if (!btn.dataset.conf) { btn.dataset.conf = '1'; btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>Confirmar'; setTimeout(() => { if (btn.isConnected) { delete btn.dataset.conf; btn.innerHTML = todos ? '<i class="fa-solid fa-power-off"></i>Desconectar todos os outros' : '<i class="fa-solid fa-right-from-bracket"></i>Desconectar'; } }, 4000); return; }
+  btn.disabled = true;
+  try { const r = await API.post('encerrar_aparelho', todos ? { todosOutros: true } : { id }); toast(r.message || 'Aparelho desconectado.', 'fa-laptop-code'); abrirAparelhos(r); }
+  catch (e) { toast(e.message, 'fa-triangle-exclamation'); btn.disabled = false; }
+}
+async function esquecerAparelho(btn, id) {
+  btn.disabled = true;
+  try { const r = await API.post('encerrar_aparelho', { esquecer: id }); toast('Aparelho esquecido: o próximo acesso por ele gera aviso.', 'fa-eraser'); abrirAparelhos(r); }
+  catch (e) { toast(e.message, 'fa-triangle-exclamation'); btn.disabled = false; }
+}
 /* ========================= Troca de senha ========================= */
 function abrirTrocaSenha(obrigatoria, senhaAtual) {
   abrirModal(`
