@@ -23,17 +23,32 @@ window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph
 .pv-vistas button:hover { color: #fff; background: rgba(255,255,255,.08); }
 .pv-vistas button.on { background: #fff; color: #1e1b4b; }
 @media (max-width: 1279px) { .pv-vistas button span { display: none; } .pv-vistas button { padding: 7px 9px; } }
-#tab-portarias.pub-compacta .faixa { padding-top: 12px; }
 #tab-portarias.pub-compacta .pub-desc, #tab-portarias.pub-compacta .pub-pulso, #tab-portarias.pub-compacta .pub-faixa-tag, #tab-portarias.pub-compacta #btn-nova-port { display: none !important; }
-@media (max-width: 767px) { #tab-portarias.pub-compacta .pub-links { display: none; } #port-corpo .pv-mini { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #port-corpo .pv-mini-seg { flex-shrink: 0; } #port-corpo .pv-mini-div { display: none; } }
+@media (max-width: 767px) { #port-corpo .pv-mini { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #port-corpo .pv-mini-seg { flex-shrink: 0; } #port-corpo .pv-mini-div { display: none; } }
 .pq-topo, .pc-topo, .pg-topo { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px; flex-shrink: 0; }
-#tab-portarias.pub-compacta .pub-links small, #tab-portarias.pub-compacta .pub-links b, #tab-portarias.pub-compacta .pub-link-seta { display: none; }
+#tab-portarias.pub-compacta .pub-links small, #tab-portarias.pub-compacta .pub-link-seta { display: none; }
+@media (max-width: 1279px) { #tab-portarias.pub-compacta .pub-links b { display: none; } }
 @media (min-width: 768px) { #tab-portarias.pub-compacta .faixa > div > div:last-child { flex-direction: row; align-items: center; } }
 #tab-portarias.pub-compacta .pub-links a { padding-top: 4px; padding-bottom: 4px; }
 #port-corpo.pv-cont { overflow: hidden; }
-#port-corpo .gs-chips { order: 3; flex: 1 1 100%; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: thin; min-width: 0; padding-bottom: 2px; }
+/* Planilha das Publicações: barra de ferramentas numa linha só, botões só com ícone */
+#port-corpo .gs-chips { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: thin; min-width: 0; padding-bottom: 2px; }
 #port-corpo .gs-chips .chip-f { flex-shrink: 0; }
-@media (max-width: 767px) { #tab-portarias .pub-pulso, #tab-portarias .pub-links, #tab-portarias .pub-faixa-tag { display: none !important; } .pq-ajuda { display: none; } #port-corpo .pg-filtros { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; } #port-corpo .pg-filtros button { flex-shrink: 0; } }
+@media (min-width: 768px) {
+  #port-corpo .gs-barra { flex-wrap: nowrap; align-items: center; gap: 8px; }
+  #port-corpo .gs-busca { flex: 0 0 210px; min-width: 0 !important; }
+  #port-corpo .gs-chips { flex: 1 1 auto; }
+  #port-corpo .gs-ferr { flex-wrap: nowrap; flex-shrink: 0; margin-left: 0; }
+  #port-corpo .gs-ferr .dv-seg button, #port-corpo .gs-ferr .btn-sec { font-size: 0; gap: 0; padding-left: 9px; padding-right: 9px; }
+  #port-corpo .gs-ferr .dv-seg button > *, #port-corpo .gs-ferr .btn-sec > * { font-size: 13px; margin: 0 !important; }
+  #port-corpo .gs-ferr .btn-pri { padding-left: 12px; padding-right: 12px; }
+}
+#tab-portarias.pub-compacta .faixa { padding-top: 8px !important; padding-bottom: 30px !important; }
+#tab-portarias.pub-compacta #btn-pub-paineis, #tab-portarias.pub-compacta .rel-sec-sub { display: none !important; }
+#tab-portarias.pub-compacta h2 { font-size: 16px; }
+#tab-portarias.pub-compacta .pub-faixa-ico { width: 32px; height: 32px; font-size: 14px; }
+#tab-portarias.pub-compacta .faixa > div { flex-direction: row; align-items: center; flex-wrap: wrap; }
+@media (max-width: 767px) { #tab-portarias .pub-pulso, #tab-portarias .pub-faixa-tag { display: none !important; } #tab-portarias .pub-links small, #tab-portarias .pub-links b, #tab-portarias .pub-link-seta { display: none; } .pq-ajuda { display: none; } #port-corpo .pg-filtros { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; } #port-corpo .pg-filtros button { flex-shrink: 0; } }
 .pg-grade { grid-auto-rows: max-content; } .pq-card, .pf-item, .pf-grupo, .pq-dev-it, .pc-ev, .pc-li, .pc-ag, .pq-vazio { flex-shrink: 0; }
 .pv-mini { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); flex-shrink: 0; }
 .pv-mini-seg { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink2); padding: 4px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 28%, var(--line)); background: color-mix(in srgb, var(--c) 6%, var(--card)); }
@@ -90,6 +105,20 @@ window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph
 .pf-bts { display: grid; gap: 8px; margin-top: auto; } .pf-bts .btn { justify-content: center; }
 .pf-mais-pag { margin-bottom: 8px; }
 /* Quadro */
+.pgr { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 8px; }
+.pgr > * { flex-shrink: 0; }
+.pgr-ctrl { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px; }
+@media (max-width: 1279px) { .pv-vistas button span { display: none; } }
+#btn-pub-paineis { display: none !important; }
+@media (max-width: 640px) {
+  .pgr .madj-nos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px; }
+  .pgr .madj-no { padding: 8px 6px; }
+  .pgr .madj-nome { display: none; }
+  .pgr .madj-val { font-size: 22px; }
+  .pgr .madj-org h3 span { display: none; }
+  .pgr .madj-raiz small { display: none; }
+}
+#tab-portarias.pub-compacta .pv-vistas button:not(.on) span { display: none; }
 .pq { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
 .pq-topo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .pq-topo .pv-busca { width: 300px; max-width: 100%; }
 .pq-ajuda { font-size: 12px; color: var(--ink3); }
@@ -166,6 +195,34 @@ window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph
 .pg-nome { font-size: 13px; color: var(--ink); } .pg-ass { font-size: 12px; color: var(--ink2); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 34px; }
 .pg-l3 { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: auto; }
 @media (prefers-reduced-motion: reduce) { .pq-card, .pg-card { transition: none; } }
+/* Publicações no celular: cabeçalho numa linha e cartões enxutos */
+@media (max-width: 767px) {
+  #tab-portarias .faixa { padding-top: 8px !important; padding-bottom: 26px !important; }
+  #tab-portarias .faixa > div { gap: 6px !important; }
+  #tab-portarias .pub-faixa-ico { width: 30px; height: 30px; font-size: 13px; }
+  #tab-portarias .faixa h2 { font-size: 16px !important; }
+  #tab-portarias .faixa > div > div:last-child { flex-direction: row !important; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; width: 100%; align-items: center; }
+  #tab-portarias .faixa > div > div:last-child > * { flex-shrink: 0; flex-wrap: nowrap !important; }
+  #tab-portarias .pub-links a { padding: 3px !important; }
+  #tab-portarias .rel-sec-bts button { font-size: 0; padding-left: 9px; padding-right: 9px; } #tab-portarias .rel-sec-bts button > svg, #tab-portarias .rel-sec-bts button > i { font-size: 14px; margin: 0 !important; }
+  #tab-portarias #btn-nova-port { display: none !important; }
+  #port-corpo .gc-barra { gap: 6px; flex-wrap: wrap; }
+  #port-corpo .gc-barra .gs-busca { order: 1; flex: 1 1 0; min-width: 0 !important; }
+  #port-corpo .gc-barra .btn-pri { order: 2; }
+  #port-corpo .gc-chips { order: 3; flex: 1 1 100%; }
+  #port-corpo .gc-barra .campo { height: 40px !important; }
+  #port-corpo .gc-barra .btn-pri { font-size: 0; width: 40px; height: 40px !important; padding: 0; justify-content: center; flex-shrink: 0; }
+  #port-corpo .gc-barra .btn-pri > svg, #port-corpo .gc-barra .btn-pri > i { font-size: 16px; margin: 0 !important; }
+  #port-corpo .gc-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #port-corpo .gc-chips .chip-f { flex-shrink: 0; }
+}
+.pcel { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 9px 10px 8px 13px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); cursor: pointer; flex-shrink: 0; }
+.pcel::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px; border-radius: 0 4px 4px 0; background: var(--c); }
+.pcel.prio { box-shadow: 0 0 0 2px #dc2626; border-color: #dc2626; } .pcel.feito { opacity: .75; }
+.pcel-l1 { display: flex; align-items: center; gap: 6px; } .pcel-l1 b { font-size: 13px; color: var(--ink); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcel-ass { font-size: 12.5px; color: var(--ink2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; }
+.pcel-l3 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pcel-voce { font-size: 11px; font-weight: 800; color: #7c3aed; display: inline-flex; gap: 4px; align-items: center; }
 .ap-topo-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-size: 17px; background: linear-gradient(135deg, #14b8a6, #0f766e); flex-shrink: 0; }
 .ap-nota { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; color: var(--ink2); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card2); margin: 0; }
 .ap-nota i { margin-top: 2px; }
@@ -240,12 +297,10 @@ window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph
 <title>GABDoc - Assessoria de Secretária</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#0f172a">
-<meta name="gabdoc-versao" content="1.78.0">
+<meta name="gabdoc-versao" content="1.79.0">
 <script type="application/json" id="gabdoc-novidades">[
-  "Publicações com 5 modos de ver, escolhidos nos botões do topo: Fila, Quadro, Calendário, Planilha e Galeria (o sistema lembra a sua escolha)",
-  "Fila: lista por etapa, a minuta aberta ao lado e os detalhes com Autorizar ou devolver; use as setas do teclado para passar de uma para outra",
-  "Quadro: arraste os cartões para mudar de etapa · Calendário: prazos da semana, de 3 semanas ou do mês · Galeria: fichas com a miniatura do documento",
-  "Planilha: o resumo do topo virou uma linha só, e os filtros ficam numa linha, deixando mais espaço para a tabela"
+  "Publicações › Gráficos: novo modo de visualização com os números principais, o Mapa das Adjuntas pelas áreas solicitantes (com ranking e detalhe de cada adjunta), a distribuição, o fluxo, o ritmo mensal e os tipos de documento",
+  "No Mapa das Publicações, escolha medir por em aberto, vencidas, prioridades, em autorização, publicadas ou total, e o período de recebimento"
 ]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -2803,7 +2858,7 @@ window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph
             </nav>
             <div class="flex flex-wrap items-center gap-2 md:justify-end">
             <div class="pv-vistas" id="pub-vistas" role="tablist" aria-label="Modo de visualização"></div>
-            <div class="rel-sec-bts" role="group" aria-label="Relatório e gráficos"><button type="button" onclick="abrirConfigRelatorio('publicacoes')" title="Escolher as opções, ver a prévia e gerar PDF ou Excel"><i class="fa-solid fa-file-lines"></i>Relatório<span class="rel-sec-sub">PDF · Excel</span></button><button type="button" id="btn-pub-paineis" onclick="alternarPaineisPub()" title="Mostrar ou esconder os gráficos"><i class="fa-solid fa-chart-simple"></i><span>Gráficos</span></button></div>
+            <div class="rel-sec-bts" role="group" aria-label="Relatório e gráficos"><button type="button" onclick="abrirConfigRelatorio('publicacoes')" title="Escolher as opções, ver a prévia e gerar PDF ou Excel"><i class="fa-solid fa-file-lines"></i>Relatório<span class="rel-sec-sub">PDF · Excel</span></button><button type="button" id="btn-pub-paineis" onclick="pubSet('vista', pubUI.vista === 'graficos' ? 'planilha' : 'graficos')" title="Ver os gráficos e o Mapa das Adjuntas"><i class="fa-solid fa-chart-simple"></i><span>Gráficos</span></button></div>
             <button onclick="abrirFormPortaria()" class="btn text-white pub-novo" id="btn-nova-port" data-requer="sol:2"><i class="fa-solid fa-plus"></i>Nova publicação</button>
             </div>
           </div>
@@ -8280,9 +8335,10 @@ function pulsoPub(todas) {
 const pubPaineisOn = () => ls.get('gabdoc_pub_graficos') === '1';
 function alternarPaineisPub() { ls.set('gabdoc_pub_graficos', pubPaineisOn() ? '0' : '1'); renderPortarias(); }
 function botaoPaineisPub() {
-  const b = $('btn-pub-paineis'); if (!b) return; const on = pubPaineisOn();
+  const b = $('btn-pub-paineis'); if (!b) return; const on = typeof pubUI !== 'undefined' && pubUI.vista === 'graficos';
   b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Esconder os gráficos' : 'Mostrar os gráficos';
-  b.innerHTML = `<i class="fa-solid ${on ? 'fa-eye-slash' : 'fa-chart-simple'}"></i><span>${on ? 'Esconder gráficos' : 'Gráficos'}</span>`;
+  b.classList.toggle('hidden', true); // os gráficos agora são um modo de visualização próprio
+  b.innerHTML = `<i class="fa-solid fa-chart-simple"></i><span>Gráficos</span>`;
 }
 function paineisPub(todas) {
   const st = statsPub(todas);
@@ -8311,7 +8367,7 @@ function paineisPub(todas) {
 }
 /* ========================= Publicações: modos de visualização =========================
    Fila (lista + minuta + detalhes) · Quadro (etapas, arrastar) · Calendário (prazos) · Planilha (compacta) · Galeria (fichas). */
-const PUB_VISTAS = [['fila', 'Fila', 'fa-inbox'], ['quadro', 'Quadro', 'fa-table-columns'], ['calendario', 'Calendário', 'fa-calendar-days'], ['planilha', 'Planilha', 'fa-table-cells'], ['galeria', 'Galeria', 'fa-grip']];
+const PUB_VISTAS = [['fila', 'Fila', 'fa-inbox'], ['quadro', 'Quadro', 'fa-table-columns'], ['calendario', 'Calendário', 'fa-calendar-days'], ['planilha', 'Planilha', 'fa-table-cells'], ['galeria', 'Galeria', 'fa-grip'], ['graficos', 'Gráficos', 'fa-chart-pie']];
 const PUB_ETAPAS = {
   rec:  ['Recebida', '#2563eb', 'fa-inbox', 'ainda sem pedido de autorização'],
   aut:  ['Em autorização', '#7c3aed', 'fa-file-signature', 'com as autoridades'],
@@ -8328,7 +8384,7 @@ function etapaPub(x) {
   const a = autPub(x);
   return a && a.situacao === 'autorizada' ? 'apub' : 'rec';
 }
-const PUB_UI_PADRAO = { vista: 'fila', sel: '', busca: '', calModo: '3sem', calRef: '', gFiltro: '', gOrdem: 'prazo', mostrarPub: false };
+const PUB_UI_PADRAO = { vista: 'fila', sel: '', busca: '', calModo: '3sem', calRef: '', gFiltro: '', gOrdem: 'prazo', mostrarPub: false, grMet: 'abertas', grPer: 'tudo', grSel: '' };
 const pubUI = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem('gabdoc_pub_ui') || '{}'); } catch (e) {} return Object.assign({}, PUB_UI_PADRAO, s, { busca: '', calRef: '' }); })();
 function pubSet(k, v, render = true) {
   pubUI[k] = v;
@@ -8587,6 +8643,98 @@ function renderCalendarioPub(cont, todas) {
   </div>`;
 }
 
+/* ---------- Gráficos (com o Mapa das Adjuntas pelas áreas solicitantes) ---------- */
+const GR_MET = {
+  abertas:    ['Em aberto', 'fa-folder-open', '#4f46e5', x => !pubFeita(x)],
+  vencidas:   ['Vencidas', 'fa-circle-exclamation', '#dc2626', pubVencida],
+  prio:       ['Prioridades', 'fa-flag', '#ea580c', x => prioPub(x) && !pubFeita(x)],
+  autorizacao:['Em autorização', 'fa-file-signature', '#7c3aed', x => statusPub(x) === 'Aguardando Autorização'],
+  publicadas: ['Publicadas', 'fa-circle-check', '#16a34a', pubFeita],
+  total:      ['Total', 'fa-layer-group', '#0f766e', () => true]
+};
+function grBase(todas) {
+  const ini = { '30': somaDias(-30), '90': somaDias(-90), ano: hojeISO().slice(0, 4) + '-01-01' }[pubUI.grPer] || '';
+  return todas.filter(x => !ini || String(x.recebimento || x.criadoEm || '').slice(0, 10) >= ini);
+}
+function renderGraficosPub(cont, todas) {
+  const base = grBase(todas), met = GR_MET[pubUI.grMet] || GR_MET.abertas, st = statsPub(base);
+  const areaDe = x => String(x.setor || '').trim().toUpperCase();
+  const linha = (sg, l) => ({ sg, l, v: l.filter(met[3]).length, total: l.length, abertas: l.filter(x => !pubFeita(x)).length, venc: l.filter(pubVencida).length, prio: l.filter(x => prioPub(x) && !pubFeita(x)).length, pubs: l.filter(pubFeita).length,
+    et: Object.keys(PUB_ETAPAS).map(k => [k, l.filter(x => etapaPub(x) === k).length]) });
+  const outras = [...new Set(base.map(areaDe).filter(a => a && !SECRETARIAS.includes(a)))];
+  const adj = SECRETARIAS.concat(outras).map(sg => linha(sg, base.filter(x => areaDe(x) === sg)));
+  const sem = base.filter(x => !areaDe(x));
+  const max = Math.max(1, ...adj.map(a => a.v));
+  const ordem = adj.slice().sort((a, b) => b.v - a.v || b.total - a.total);
+  const rank = {}; ordem.forEach((a, i) => { rank[a.sg] = i + 1; });
+  const seg = (k, ops) => `<div class="dv-seg nom-seg" role="group">${ops.map(([v, rot, ico, cor]) => `<button type="button" class="${pubUI[k] === v ? 'ativo' : ''}" aria-pressed="${pubUI[k] === v}" ${cor ? `style="--c:${cor}"` : ''} onclick="pubSet('${k}','${v}')">${ico ? `<i class="fa-solid ${ico}"></i>` : ''}<span class="nom-seg-rot">${rot}</span></button>`).join('')}</div>`;
+  const controles = `<div class="nom-ctrl pgr-ctrl"><div class="nom-ctrl-l">
+      <span class="text-[12px] font-bold text-ink3 uppercase tracking-wider">Medir por</span>
+      ${seg('grMet', Object.entries(GR_MET).map(([k, [rot, ico, cor]]) => [k, rot, ico, cor]))}
+      <label class="nom-periodo"><i class="fa-solid fa-calendar-days"></i><select onchange="pubSet('grPer',this.value)" aria-label="Período de recebimento">${[['tudo', 'Todo o período'], ['30', 'Recebidas: 30 dias'], ['90', 'Recebidas: 90 dias'], ['ano', 'Recebidas neste ano']].map(([v, r]) => `<option value="${v}" ${pubUI.grPer === v ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
+    </div></div>`;
+  const kpi = (cor, ico, rot, val, sub) => `<div class="dv-kpi" style="--c:${cor}"><span class="rot"><i class="fa-solid ${ico}"></i>${rot}</span><span class="val">${val}</span><span class="sub">${sub}</span></div>`;
+  const kpis = `<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+    ${kpi(PORT_COR, 'fa-newspaper', 'Publicações', st.total, `${st.abertas} em aberto`)}
+    ${kpi('#7c3aed', 'fa-file-signature', 'Em autorização', base.filter(x => statusPub(x) === 'Aguardando Autorização').length, paraMimAut().length ? `<b style="color:#7c3aed">${paraMimAut().length} para você</b>` : 'com as autoridades')}
+    ${kpi('#dc2626', 'fa-circle-exclamation', 'Vencidas', st.vencidas, `${st.aVencer} vencem em até ${PUB_ALERTA} dias`)}
+    ${kpi('#16a34a', 'fa-circle-check', 'Publicadas', st.publicadas, `${st.noMes} no mês`)}
+    ${kpi('#0891b2', 'fa-stopwatch', 'Tempo médio', st.tempoMedio == null ? '—' : st.tempoMedio.toFixed(1).replace('.', ',') + ' d', 'do recebimento à publicação')}
+    ${kpi(st.pctPrazo == null ? '#64748b' : st.pctPrazo >= 80 ? '#16a34a' : st.pctPrazo >= 60 ? '#d97706' : '#dc2626', 'fa-bullseye', 'No prazo', st.pctPrazo == null ? '—' : st.pctPrazo + '%', st.comPrazo ? `${st.noPrazo} de ${st.comPrazo} com prazo` : 'sem publicações com prazo')}
+  </div>`;
+  const no = a => {
+    const cor = COR_SEC[a.sg] || corSetor(a.sg), t = a.v / max, sel = pubUI.grSel === a.sg;
+    const barra = a.total ? a.et.filter(([, n]) => n).map(([k, n]) => `<span style="width:${n / a.total * 100}%;background:${PUB_ETAPAS[k][1]}" title="${PUB_ETAPAS[k][0]}: ${n}"></span>`).join('') : '';
+    return `<button type="button" class="madj-no ${sel ? 'sel' : ''} ${a.v ? '' : 'zero'}" style="--c:${cor};--t:${(0.06 + t * 0.30).toFixed(3)}" onclick="pubSet('grSel','${sel ? '' : a.sg}')" aria-pressed="${sel}" title="${esc(a.sg + (NOME_SEC[a.sg] ? ' · ' + NOME_SEC[a.sg] : ''))}">
+      <span class="madj-rank">${a.v ? rank[a.sg] + 'º' : '—'}</span>
+      <span class="madj-ico"><i class="fa-solid ${icoSec(a.sg)}"></i></span>
+      <b class="madj-sg">${esc(a.sg)}</b>
+      <small class="madj-nome">${esc(NOME_SEC[a.sg] || '')}</small>
+      <span class="madj-val" style="color:${met[2]}">${a.v}</span>
+      <small class="madj-met">${met[0].toLowerCase()}</small>
+      <span class="madj-barra">${barra || '<span style="width:100%;background:var(--line)"></span>'}</span>
+      <span class="madj-tags">${a.venc ? `<span class="madj-tag" style="--c:#dc2626"><i class="fa-solid fa-circle-exclamation"></i>${a.venc}</span>` : ''}${a.prio ? `<span class="madj-tag" style="--c:#ea580c"><i class="fa-solid fa-flag"></i>${a.prio}</span>` : ''}</span>
+    </button>`;
+  };
+  const org = `<section class="nom-painel madj-org">
+    <h3><i class="fa-solid fa-sitemap" style="color:#2563eb"></i>Mapa das Adjuntas · publicações por área solicitante <span class="text-ink3 font-normal text-[12px]">· cor mais forte = mais ${esc(met[0].toLowerCase())} · clique para detalhar</span></h3>
+    <div class="madj-topo"><span class="madj-raiz"><i class="fa-solid fa-landmark-dome"></i><span><b>Secretaria de Estado de Educação</b><small>${st.abertas} em aberto · ${st.vencidas} vencidas · ${st.publicadas} publicadas</small></span></span></div>
+    <div class="madj-tronco"></div>
+    <div class="madj-nos">${adj.map(no).join('')}</div>
+    ${sem.length ? `<p class="nom-nota"><i class="fa-solid fa-circle-question"></i>${sem.length} publicação(ões) sem área solicitante informada</p>` : ''}
+    <div class="madj-leg"><span>Etapa:</span>${Object.values(PUB_ETAPAS).map(([r, c]) => `<span><i style="background:${c}"></i>${esc(r)}</span>`).join('')}<span class="ml-auto"><i class="fa-solid fa-circle-exclamation" style="color:#dc2626"></i> vencidas <i class="fa-solid fa-flag ml-2" style="color:#ea580c"></i> prioridades</span></div>
+  </section>`;
+  const itensTm = ordem.filter(a => a.v).map(a => ({ k: a.sg, v: a.v }));
+  const rets = treemapRet(itensTm, 100, 100), somaTm = itensTm.reduce((t, i) => t + i.v, 0);
+  const tm = `<section class="nom-painel"><h3><i class="fa-solid fa-table-cells-large" style="color:#0f766e"></i>Distribuição · ${esc(met[0])}</h3>
+    ${rets.length ? `<div class="madj-tm">${rets.map(r => `<button type="button" class="madj-tm-b ${pubUI.grSel === r.k ? 'sel' : ''}" style="left:${r.x}%;top:${r.y}%;width:${r.w}%;height:${r.h}%;--c:${COR_SEC[r.k] || corSetor(r.k)}" onclick="pubSet('grSel','${pubUI.grSel === r.k ? '' : r.k}')" title="${esc(r.k)}: ${r.v}"><b>${esc(r.k)}</b><span>${r.v} · ${Math.round(r.v / somaTm * 100)}%</span></button>`).join('')}</div>`
+      : `<p class="nom-vazio"><i class="fa-solid fa-circle-check text-emerald-500"></i>Nenhuma publicação nessa medida.</p>`}
+  </section>`;
+  const a = adj.find(x => x.sg === pubUI.grSel);
+  let lado;
+  if (a) {
+    const cor = COR_SEC[a.sg] || corSetor(a.sg);
+    const lista = a.l.slice().sort((x, y) => (pubFeita(x) - pubFeita(y)) || ordemPort(x, y)).slice(0, 10);
+    const mini = (c2, ico, rot, n) => `<div class="madj-mini" style="--c:${c2}"><i class="fa-solid ${ico}"></i><b>${n}</b><small>${rot}</small></div>`;
+    const porTipo = {}; a.l.forEach(x => { const t = x.tipoDoc || 'Sem tipo'; porTipo[t] = (porTipo[t] || 0) + 1; });
+    lado = `<section class="nom-painel madj-det" style="--c:${cor}">
+      <div class="madj-det-topo"><span class="madj-ico !w-11 !h-11 !text-[17px]"><i class="fa-solid ${icoSec(a.sg)}"></i></span><div class="min-w-0 flex-1"><b class="text-[18px] font-black">${esc(a.sg)}</b><p class="text-[12.5px] text-ink3 truncate">${esc(NOME_SEC[a.sg] || 'Área solicitante')}</p></div><button type="button" class="btn btn-sec !h-8" onclick="pubSet('grSel','')" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="madj-minis">${mini('#4f46e5', 'fa-folder-open', 'em aberto', a.abertas)}${mini('#dc2626', 'fa-circle-exclamation', 'vencidas', a.venc)}${mini('#ea580c', 'fa-flag', 'prioridades', a.prio)}${mini('#16a34a', 'fa-circle-check', 'publicadas', a.pubs)}</div>
+      <h4 class="madj-h4">Por etapa</h4>
+      ${barraHtml(a.et.filter(([, n]) => n).map(([k, n]) => ({ rot: PUB_ETAPAS[k][0], n, cor: PUB_ETAPAS[k][1] })), a.total) || '<p class="nom-vazio">Sem publicações.</p>'}
+      ${Object.keys(porTipo).length ? `<h4 class="madj-h4">Tipos de documento</h4>${barraHtml(Object.entries(porTipo).sort((x, y) => y[1] - x[1]).slice(0, 5).map(([t, n]) => ({ rot: t, n, cor: tipoPub(t)[2] })), a.total, { pct: false })}` : ''}
+      <h4 class="madj-h4">Publicações</h4>
+      ${lista.length ? `<div class="nom-lista">${lista.map(x => `<button type="button" class="nom-item" onclick="abrirPub('${x.id}')"><span class="nom-av" style="--c:${PUB_ETAPAS[etapaPub(x)][1]}"><i class="fa-solid ${PUB_ETAPAS[etapaPub(x)][2]}"></i></span><span class="min-w-0"><b>${esc(nomePub(x))}</b><small>${esc(x.assunto || '')}</small></span>${diasPubChip(x)}</button>`).join('')}</div>`
+        : '<p class="nom-vazio">Nenhuma publicação desta área no período.</p>'}
+      <div class="flex flex-wrap gap-2 mt-3"><button type="button" class="btn btn-sec !h-9" onclick="pubUI.busca='${esc(a.sg)}';pubSet('vista','planilha');setTimeout(()=>{const i=$('gs-busca-portarias');if(i){i.value='${esc(a.sg)}';buscarGrade('portarias',i)}},60)"><i class="fa-solid fa-table-cells"></i>Ver na planilha</button></div>
+    </section>`;
+  } else {
+    lado = `<section class="nom-painel"><h3><i class="fa-solid fa-ranking-star" style="color:#d97706"></i>Ranking · ${esc(met[0])}</h3>
+      <div class="madj-rk">${ordem.map((x, i) => `<button type="button" class="madj-rk-l" style="--c:${COR_SEC[x.sg] || corSetor(x.sg)}" onclick="pubSet('grSel','${x.sg}')"><span class="madj-rk-n">${x.v ? i + 1 : '—'}</span><span class="madj-ico !w-7 !h-7 !text-[11px]"><i class="fa-solid ${icoSec(x.sg)}"></i></span><b class="min-w-0 truncate">${esc(x.sg)}</b><span class="madj-rk-barra"><span style="width:${Math.round(x.v / max * 100)}%"></span></span><b class="madj-rk-v">${x.v}</b></button>`).join('')}</div>
+      <p class="nom-nota"><i class="fa-solid fa-hand-pointer"></i>Clique numa adjunta para ver as publicações dela.</p></section>`;
+  }
+  cont.innerHTML = `<div class="pgr scrollbar-thin">${controles}${kpis}<div class="madj-grade"><div class="flex flex-col gap-3 min-w-0">${org}${tm}</div><div class="min-w-0">${lado}</div></div>${paineisPub(base)}</div>`;
+}
 /* ---------- Galeria ---------- */
 function renderGaleriaPub(cont, todas) {
   const filtros = [['', 'Todas', PORT_COR, () => true]].concat(paraMimAut().length ? [['minha', 'Para mim', AUT_COR, x => !!minhaVezAut(x)]] : [])
@@ -8620,7 +8768,7 @@ function renderPortarias() {
   const kpi = (cor, ico, rot, val, sub, chip) => `<button type="button" class="dv-kpi pub-kpi" style="--c:${cor}" onclick="chipGrade('portarias','${chip}')" title="Filtrar: ${esc(rot)}"><span class="pub-kpi-ico"><i class="fa-solid ${ico}"></i></span><span class="rot">${rot}</span><span class="val">${val}${chip && todas.length ? `<small>${Math.round(val * 100 / tot)}%</small>` : ''}</span><span class="sub">${sub}</span>${chip ? `<span class="pub-kpi-barra"><span style="width:${Math.round(val * 100 / tot)}%"></span></span>` : ''}</button>`;
   const cfg = {
     id: 'portarias', area: 'sol', linhas: todas, fonte: () => Store.portarias,
-    topo: topoPlanilhaPub(todas),
+    topo: '',
     colunas: [
       // ordem pedida: Processo · Documento · Assunto · Prazo · Minuta · Arquivo publicado (o status e o link ficam em Ações)
       { key: 'processo', rot: 'Número do Processo', rotCompacto: 'Processo', w: 200, wCompacta: 114, tipo: 'texto', editavel: true, classe: 'gs-forte' },
@@ -8663,6 +8811,12 @@ function renderPortarias() {
       : [{ titulo: 'Status · atual: ' + statusPub(x) }].concat(PUB_STATUS_MANUAIS.map(s => ({ rot: s === statusPub(x) ? s + '  ✓' : s, ico: PUB_STATUS[s][1], cor: PUB_STATUS[s][0], perm: 'sol:2', fn: () => s === statusPub(x) ? null : editarPortCampos(x, { status: s }) })))
         .concat(pubFeita(x) ? [] : [{ sep: true }, { rot: 'Pedir autorização', ico: 'fa-paper-plane', cor: AUT_COR, perm: 'sol:2', fn: () => abrirPedirAut(x.id) }]),
     tituloLinha: x => nomePub(x),
+    // celular: cartão enxuto (número, prazo, assunto e etapa); o resto fica no ⋮ e ao tocar
+    cartaoCel: x => `<article class="pcel ${prioPub(x) && !pubFeita(x) ? 'prio' : ''} ${pubFeita(x) ? 'feito' : ''} ${Grav.pendente(x.id) ? 'gs-pend' : ''}" data-id="${esc(x.id)}" style="--c:${PUB_ETAPAS[etapaPub(x)][1]}" onclick="if(!event.target.closest('button,a'))abrirPub('${x.id}')">
+        <span class="pcel-l1"><b>${esc(nomePub(x))}</b>${prioPub(x) && !pubFeita(x) ? '<span class="pv-prio">PRIORIDADE</span>' : ''}${diasPubChip(x)}</span>
+        <span class="pcel-ass">${esc(x.assunto || '—')}</span>
+        <span class="pcel-l3">${pillEtapa(etapaPub(x))}${pillArea(x)}${autMiniPub(x)}${minhaVezAut(x) ? '<span class="pcel-voce"><i class="fa-solid fa-pen-nib"></i>sua vez</span>' : ''}<button type="button" class="pv-mais ml-auto" title="Mais ações" onclick="abrirMenuAcoes('portarias','${x.id}',this)"><i class="fa-solid fa-ellipsis-vertical"></i></button></span>
+      </article>`,
     menuAcoes: x => {
       const itens = [{ titulo: 'Autorização' }];
       const a = autPub(x);
@@ -8701,7 +8855,7 @@ function renderPortarias() {
   if (pubUI.vista === 'planilha') { renderGrade(cont, cfg); return; }
   // as outras vistas usam o mesmo menu de ações da planilha
   fecharMenuAcoes(); estadoGrade('portarias', cfg.estadoInicial); Grades.portarias.cfg = cfg;
-  ({ fila: renderFilaPub, quadro: renderQuadroPub, calendario: renderCalendarioPub, galeria: renderGaleriaPub }[pubUI.vista] || renderFilaPub)(cont, todas);
+  ({ fila: renderFilaPub, quadro: renderQuadroPub, calendario: renderCalendarioPub, galeria: renderGaleriaPub, graficos: renderGraficosPub }[pubUI.vista] || renderFilaPub)(cont, todas);
 }
 
 /* ----- Casa Civil (somente as da Casa Civil) ----- */
@@ -13704,6 +13858,7 @@ function renderCartoesGrade(cont, cfg, st, L, podeEditar) {
   const lim = st.limCel || 60;
   const iniFim = cfg.finalizado ? L.findIndex(r => cfg.finalizado(r)) : -1;
   const cartoes = L.slice(0, lim).map((r, ri) => {
+    if (cfg.cartaoCel) return `${ri === iniFim && ri > 0 ? '<p class="gc-div"><i class="fa-solid fa-flag-checkered"></i>Finalizados</p>' : ''}${cfg.cartaoCel(r)}`;
     const campos = extras.map(c => { const v = cel(c, r); return vazio(v) ? '' : `<div><dt>${esc(c.rotCompacto || c.rot)}</dt><dd>${v}</dd></div>`; }).join('');
     return `${ri === iniFim && ri > 0 ? '<p class="gc-div"><i class="fa-solid fa-flag-checkered"></i>Finalizados</p>' : ''}
       <article class="gc ${cfg.classeLinha ? cfg.classeLinha(r) : ''} ${cfg.finalizado && cfg.finalizado(r) ? 'gc-fim' : ''} ${Grav.pendente(r.id) ? 'gs-pend' : ''}" data-id="${esc(r.id)}">
