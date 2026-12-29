@@ -17,7 +17,156 @@
 // =====================================================================
 window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph4ZNQYIb9gwZoNombjmQCgStbbE16FtP7GAtpxmNKebL9MFmeD6Oh_dzzAVf3rLg/exec" };
 </script>
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.ap-topo-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-size: 17px; background: linear-gradient(135deg, #14b8a6, #0f766e); flex-shrink: 0; }
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}/* ===== Publicações: modos de visualização ===== */
+.pv-vistas { display: flex; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.12); border-radius: 11px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.pv-vistas button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #c7d2fe; }
+.pv-vistas button:hover { color: #fff; background: rgba(255,255,255,.08); }
+.pv-vistas button.on { background: #fff; color: #1e1b4b; }
+@media (max-width: 1279px) { .pv-vistas button span { display: none; } .pv-vistas button { padding: 7px 9px; } }
+#tab-portarias.pub-compacta .faixa { padding-top: 12px; }
+#tab-portarias.pub-compacta .pub-desc, #tab-portarias.pub-compacta .pub-pulso, #tab-portarias.pub-compacta .pub-faixa-tag, #tab-portarias.pub-compacta #btn-nova-port { display: none !important; }
+@media (max-width: 767px) { #tab-portarias.pub-compacta .pub-links { display: none; } #port-corpo .pv-mini { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #port-corpo .pv-mini-seg { flex-shrink: 0; } #port-corpo .pv-mini-div { display: none; } }
+.pq-topo, .pc-topo, .pg-topo { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px; flex-shrink: 0; }
+#tab-portarias.pub-compacta .pub-links small, #tab-portarias.pub-compacta .pub-links b, #tab-portarias.pub-compacta .pub-link-seta { display: none; }
+@media (min-width: 768px) { #tab-portarias.pub-compacta .faixa > div > div:last-child { flex-direction: row; align-items: center; } }
+#tab-portarias.pub-compacta .pub-links a { padding-top: 4px; padding-bottom: 4px; }
+#port-corpo.pv-cont { overflow: hidden; }
+#port-corpo .gs-chips { order: 3; flex: 1 1 100%; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: thin; min-width: 0; padding-bottom: 2px; }
+#port-corpo .gs-chips .chip-f { flex-shrink: 0; }
+@media (max-width: 767px) { #tab-portarias .pub-pulso, #tab-portarias .pub-links, #tab-portarias .pub-faixa-tag { display: none !important; } .pq-ajuda { display: none; } #port-corpo .pg-filtros { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; } #port-corpo .pg-filtros button { flex-shrink: 0; } }
+.pg-grade { grid-auto-rows: max-content; } .pq-card, .pf-item, .pf-grupo, .pq-dev-it, .pc-ev, .pc-li, .pc-ag, .pq-vazio { flex-shrink: 0; }
+.pv-mini { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); flex-shrink: 0; }
+.pv-mini-seg { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink2); padding: 4px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 28%, var(--line)); background: color-mix(in srgb, var(--c) 6%, var(--card)); }
+.pv-mini-seg i { color: var(--c); font-size: 11px; } .pv-mini-seg b { color: var(--c); font-size: 13px; }
+.pv-mini-seg:hover { background: color-mix(in srgb, var(--c) 13%, var(--card)); }
+.pv-mini-seg.forte { background: var(--c); border-color: var(--c); color: #fff; } .pv-mini-seg.forte i, .pv-mini-seg.forte b { color: #fff; }
+.pv-mini-div { width: 1px; height: 20px; background: var(--line); margin: 0 2px; }
+.pv-busca { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 0 10px; height: 38px; color: var(--ink3); min-width: 0; }
+.pv-busca input { border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 13px; width: 100%; min-width: 0; height: 100%; }
+.pv-busca:focus-within { border-color: #818cf8; box-shadow: 0 0 0 3px color-mix(in srgb, #4f46e5 15%, transparent); }
+.pv-dias { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 7px; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+.pv-dias.v { background: #fee2e2; color: #b91c1c; } .pv-dias.p { background: #ffedd5; color: #c2410c; } .pv-dias.a { background: #fef3c7; color: #a16207; } .pv-dias.o { background: #dcfce7; color: #15803d; } .pv-dias.ok { background: #dcfce7; color: #15803d; } .pv-dias.sem { background: var(--card2); color: var(--ink3); font-weight: 600; }
+:root[data-theme="dark"] .pv-dias.v { background: #4c1d1d; color: #fca5a5; } :root[data-theme="dark"] .pv-dias.p, :root[data-theme="dark"] .pv-dias.a { background: #4a2c0f; color: #fdba74; } :root[data-theme="dark"] .pv-dias.o, :root[data-theme="dark"] .pv-dias.ok { background: #12351f; color: #86efac; }
+.pv-aut { display: inline-flex; align-items: center; gap: 2px; font-size: 11px; color: #7c3aed; } .pv-aut b { margin-left: 3px; } .pv-aut .ok { color: #16a34a; } .pv-aut .dv { color: #dc2626; } .pv-aut .pd { color: #a78bfa; }
+.pv-prio { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; color: #fff; background: #dc2626; border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.pv-mais { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: var(--ink3); flex-shrink: 0; } .pv-mais:hover { background: var(--card2); color: var(--ink); }
+/* Fila */
+.pf { display: grid; grid-template-columns: 320px minmax(0, 1fr) 310px; gap: 12px; flex: 1; min-height: 0; }
+@media (max-width: 1279px) { .pf { grid-template-columns: 290px minmax(0, 1fr) 280px; } }
+@media (max-width: 1023px) { .pf { grid-template-columns: 280px minmax(0, 1fr); } .pf-doc-box { display: none; } }
+@media (max-width: 767px) { .pf { grid-template-columns: minmax(0, 1fr); } .pf-info { display: none; } }
+.pf-lista { display: flex; flex-direction: column; gap: 8px; min-height: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+.pf-rolo { flex: 1; min-height: 0; overflow-y: auto; outline: 0; display: flex; flex-direction: column; gap: 4px; padding-right: 2px; }
+.pf-grupo { display: flex; flex-direction: column; gap: 4px; }
+.pf-gtit { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; font-weight: 800; color: var(--c); text-transform: uppercase; letter-spacing: .06em; padding: 8px 6px 2px; width: 100%; }
+.pf-gtit b { margin-left: auto; } .pf-gtit i { font-size: 10px; }
+.pf-item { text-align: left; display: flex; flex-direction: column; gap: 3px; padding: 9px 11px; border-radius: 11px; border: 1px solid transparent; width: 100%; }
+.pf-item:hover { background: var(--card2); }
+.pf-item.on { background: color-mix(in srgb, #4f46e5 8%, var(--card)); border-color: color-mix(in srgb, #4f46e5 35%, var(--line)); }
+.pf-item.prio { box-shadow: inset 3px 0 0 #dc2626; }
+.pf-l1 { display: flex; justify-content: space-between; gap: 8px; align-items: center; } .pf-l1 b { font-size: 12.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-l2 { font-size: 12px; color: var(--ink3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-l3 { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.pf-vazio { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--ink3); padding: 30px 10px; font-size: 13px; } .pf-vazio i { font-size: 22px; }
+.pf-doc-box { background: color-mix(in srgb, var(--ink3) 14%, var(--ground)); border: 1px solid var(--line); border-radius: 14px; min-height: 0; overflow: hidden; display: flex; }
+.pf-doc { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.pf-pag { background: #fff; box-shadow: 0 10px 28px -12px rgba(15, 23, 42, .45); border-radius: 2px; max-width: 100%; }
+.pf-capa { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--ink2); max-width: 340px; padding: 20px; }
+.pf-capa b { color: var(--ink); font-size: 14px; } .pf-capa small { font-size: 12px; color: var(--ink3); overflow-wrap: anywhere; }
+.pf-capa-ico { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--card)); }
+.pf-info { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.pf-cab { display: flex; align-items: center; gap: 6px; } .pf-cab .pv-mais { margin-left: auto; }
+.pf-tit { font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1.25; margin: 0; } .pf-sub { font-size: 13px; color: var(--ink2); margin: -6px 0 0; }
+.pf-dados { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 12px; font-size: 12.5px; align-items: center; }
+.pf-k { color: var(--ink3); } .pf-v { color: var(--ink); overflow-wrap: anywhere; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pf-box { border: 1px solid var(--line); background: var(--card2); border-radius: 12px; padding: 10px 12px; }
+.pf-box-tit { font-size: 12.5px; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+.pf-aut { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; font-size: 12.5px; color: var(--ink2); }
+.pf-aut li { display: flex; gap: 8px; align-items: flex-start; } .pf-aut i { margin-top: 3px; } .pf-aut em { display: block; color: var(--ink3); font-size: 12px; }
+.pf-msg { font-size: 12px; color: var(--ink2); margin: 8px 0 0; font-style: italic; } .pf-msg span { font-style: normal; color: var(--ink3); }
+.pf-arqs { display: grid; gap: 6px; } .pf-arqs:empty { display: none; }
+.pf-arq { display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); } .pf-arq:hover { border-color: #818cf8; }
+.pf-arq i { font-size: 18px; } .pf-arq b { display: block; font-size: 12px; color: var(--ink); } .pf-arq small { display: block; font-size: 11.5px; color: var(--ink3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 210px; }
+.pf-bts { display: grid; gap: 8px; margin-top: auto; } .pf-bts .btn { justify-content: center; }
+.pf-mais-pag { margin-bottom: 8px; }
+/* Quadro */
+.pq { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+.pq-topo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .pq-topo .pv-busca { width: 300px; max-width: 100%; }
+.pq-ajuda { font-size: 12px; color: var(--ink3); }
+.pq-dev { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, #dc2626 35%, var(--line)); background: color-mix(in srgb, #dc2626 5%, var(--card)); flex-shrink: 0; }
+.pq-dev.vazia { border-style: dashed; background: var(--card); }
+.pq-dev.alvo, .pq-col.alvo { outline: 2px dashed var(--c, #dc2626); outline-offset: 2px; }
+.pq-dev-it { display: flex; flex-direction: column; text-align: left; padding: 6px 10px; border-radius: 10px; background: var(--card); border: 1px solid color-mix(in srgb, #dc2626 30%, var(--line)); max-width: 380px; }
+.pq-dev-it b { font-size: 12.5px; color: var(--ink); } .pq-dev-it span { font-size: 12px; color: var(--ink3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pq-dev-it em { font-size: 11.5px; color: #b91c1c; }
+.pq-cols { display: grid; grid-template-columns: repeat(4, minmax(250px, 1fr)); gap: 12px; flex: 1; min-height: 0; overflow-x: auto; }
+.pq-col { display: flex; flex-direction: column; min-height: 0; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--c) 25%, var(--line)); background: color-mix(in srgb, var(--c) 5%, var(--ground)); }
+.pq-col header { display: flex; align-items: center; gap: 9px; padding: 10px 12px; color: var(--c); }
+.pq-col header b { display: block; font-size: 13px; } .pq-col header small { display: block; font-size: 11px; color: var(--ink3); font-weight: 500; }
+.pq-n { margin-left: auto; font-size: 12px; font-weight: 800; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0 9px; color: var(--ink2); }
+.pq-corpo { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 10px 12px; display: flex; flex-direction: column; gap: 9px; }
+.pq-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.pq-card:hover { box-shadow: 0 8px 20px -12px rgba(15, 23, 42, .4); transform: translateY(-1px); }
+.pq-card[draggable="true"] { cursor: grab; } .pq-card.prio { box-shadow: 0 0 0 2px #dc2626; }
+.pq-card.minha { border-color: #a78bfa; }
+.pq-prio { position: absolute; top: -8px; right: 10px; }
+.pq-l1 { display: flex; justify-content: space-between; gap: 6px; align-items: center; } .pq-l1 b { font-size: 12.5px; color: var(--ink); }
+.pq-ass { font-size: 12px; color: var(--ink2); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pq-l3 { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.pq-voce { font-size: 11px; font-weight: 800; color: #7c3aed; display: flex; gap: 5px; align-items: center; }
+.pq-vazio { border: 1.5px dashed var(--line); border-radius: 11px; padding: 12px; text-align: center; color: var(--ink3); font-size: 12px; margin: 0; }
+.pq-dica { font-size: 11px; color: var(--ink3); text-align: center; margin: 2px 0 0; }
+/* Calendário */
+.pc { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+.pc-topo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .pc-tit { font-size: 16px; color: var(--ink); padding-left: 4px; } .pc-nav { display: flex; gap: 6px; }
+.pc-modos { margin-left: auto; display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.pc-modos button { padding: 5px 11px; border-radius: 7px; font-size: 12px; font-weight: 700; color: var(--ink2); } .pc-modos button.on { background: #1e1b4b; color: #fff; }
+.pc-corpo { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 12px; flex: 1; min-height: 0; }
+@media (max-width: 1023px) { .pc-corpo { grid-template-columns: 1fr; } .pc-lado { max-height: 240px; } }
+.pc-grade-box { overflow-y: auto; min-height: 0; }
+.pc-sem, .pc-grade { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.pc-sem span { font-size: 11px; font-weight: 800; color: var(--ink3); text-transform: uppercase; padding: 0 4px 6px; }
+.pc-dia { background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 6px; min-height: 120px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pc-grade.semana .pc-dia { min-height: 380px; } .pc-grade.mes .pc-dia { min-height: 96px; }
+.pc-dia.fds { background: var(--card2); } .pc-dia.fora { opacity: .45; } .pc-dia.passado .pc-num { color: var(--ink3); }
+.pc-dia.hoje { border-color: #818cf8; background: color-mix(in srgb, #4f46e5 6%, var(--card)); }
+.pc-num { font-size: 11.5px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 6px; } .pc-num i { font-style: normal; font-size: 10px; color: #fff; background: #4f46e5; border-radius: 999px; padding: 0 7px; }
+.pc-ev { display: flex; flex-direction: column; text-align: left; border-left: 3px solid var(--c); background: color-mix(in srgb, var(--c) 10%, var(--card)); border-radius: 6px; padding: 3px 6px; min-width: 0; }
+.pc-ev b { font-size: 11px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pc-ev span { font-size: 10.5px; color: var(--ink3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pc-ev.prio { outline: 2px solid #dc2626; outline-offset: -1px; } .pc-ev.feito { opacity: .7; } .pc-ev:hover { filter: brightness(.97); }
+.pc-mais { font-size: 11px; color: var(--ink3); font-weight: 700; padding-left: 4px; }
+.pc-lado { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.pc-lado h4 { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; color: var(--ink); margin: 6px 0 2px; } .pc-lado h4 span { margin-left: auto; font-size: 11px; color: var(--ink3); }
+.pc-li { text-align: left; padding: 6px 8px; border-radius: 9px; } .pc-li:hover { background: var(--card2); }
+.pc-li span { display: flex; gap: 6px; align-items: center; justify-content: space-between; } .pc-li b { font-size: 12px; color: var(--ink); } .pc-li small { display: block; font-size: 11.5px; color: var(--ink3); }
+.pc-nada { font-size: 12px; color: var(--ink3); margin: 0 0 4px; }
+.pc-leg { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 11px; color: var(--ink2); }
+.pc-leg span { display: inline-flex; align-items: center; gap: 5px; } .pc-leg i { width: 9px; height: 9px; border-radius: 3px; } .pc-leg .mut { color: var(--ink3); width: 100%; }
+.pc-agenda { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.pc-ag { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; } .pc-ag.hoje { border-color: #818cf8; }
+.pc-ag-d { font-size: 12px; color: var(--ink); text-transform: capitalize; }
+/* Galeria */
+.pg { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+.pg-topo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .pg-topo .pv-busca { width: 240px; margin-left: auto; }
+.pg-filtros { display: flex; gap: 6px; flex-wrap: wrap; }
+.pg-filtros button { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; color: var(--c); background: color-mix(in srgb, var(--c) 10%, var(--card)); border: 1px solid color-mix(in srgb, var(--c) 25%, transparent); }
+.pg-filtros button.on { background: var(--c); color: #fff; }
+.pg-grade { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; align-content: start; padding: 4px 2px 8px; }
+.pg-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+.pg-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -14px rgba(15, 23, 42, .45); }
+.pg-card.prio { box-shadow: 0 0 0 2px #dc2626; }
+.pg-prio { position: absolute; top: 8px; left: 8px; z-index: 2; } .pg-voce { position: absolute; top: 8px; right: 8px; z-index: 2; font-size: 10.5px; font-weight: 800; color: #fff; background: #7c3aed; border-radius: 999px; padding: 2px 8px; display: flex; gap: 4px; align-items: center; }
+.pg-mini { height: 128px; background: color-mix(in srgb, var(--c) 9%, var(--card2)); display: flex; justify-content: center; padding-top: 14px; overflow: hidden; }
+.pg-folha { width: 118px; background: #fff; box-shadow: 0 6px 16px -8px rgba(15, 23, 42, .45); padding: 10px 10px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pg-org { font-size: 4.6px; font-weight: 800; color: #475569; letter-spacing: .03em; text-align: center; }
+.pg-ico { font-size: 11px; color: var(--c); } .pg-folha b { font-size: 6px; color: #0f172a; text-align: center; line-height: 1.2; }
+.pg-ementa { font-size: 4.8px; color: #64748b; font-style: italic; align-self: flex-end; width: 70%; line-height: 1.3; max-height: 13px; overflow: hidden; }
+.pg-lin { height: 3px; width: 100%; background: #e2e8f0; border-radius: 2px; } .pg-lin:last-child { width: 62%; align-self: flex-start; }
+.pg-info { padding: 10px 12px 11px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.pg-l1 { display: flex; justify-content: space-between; gap: 6px; align-items: center; flex-wrap: wrap; }
+.pg-nome { font-size: 13px; color: var(--ink); } .pg-ass { font-size: 12px; color: var(--ink2); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 34px; }
+.pg-l3 { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: auto; }
+@media (prefers-reduced-motion: reduce) { .pq-card, .pg-card { transition: none; } }
+.ap-topo-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-size: 17px; background: linear-gradient(135deg, #14b8a6, #0f766e); flex-shrink: 0; }
 .ap-nota { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; color: var(--ink2); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card2); margin: 0; }
 .ap-nota i { margin-top: 2px; }
 .ap-nota-alerta { border-color: color-mix(in srgb, #d97706 45%, var(--line)); background: color-mix(in srgb, #d97706 7%, var(--card)); } .ap-nota-alerta i { color: #d97706; }
@@ -91,11 +240,12 @@ window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph
 <title>GABDoc - Assessoria de Secretária</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#0f172a">
-<meta name="gabdoc-versao" content="1.77.0">
+<meta name="gabdoc-versao" content="1.78.0">
 <script type="application/json" id="gabdoc-novidades">[
-  "Meus aparelhos: no ícone ao lado do seu nome, veja onde a sua conta está conectada e desconecte o que não reconhecer",
-  "Aviso de acesso novo: quando a conta entra de um aparelho que nunca usou, chega um e-mail para a pessoa",
-  "Administração › Segurança agora confere o compartilhamento da planilha e da pasta de backups no Google Drive, com o botão Deixar restrito e aviso diário por e-mail se ficar aberta por link"
+  "Publicações com 5 modos de ver, escolhidos nos botões do topo: Fila, Quadro, Calendário, Planilha e Galeria (o sistema lembra a sua escolha)",
+  "Fila: lista por etapa, a minuta aberta ao lado e os detalhes com Autorizar ou devolver; use as setas do teclado para passar de uma para outra",
+  "Quadro: arraste os cartões para mudar de etapa · Calendário: prazos da semana, de 3 semanas ou do mês · Galeria: fichas com a miniatura do documento",
+  "Planilha: o resumo do topo virou uma linha só, e os filtros ficam numa linha, deixando mais espaço para a tabela"
 ]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -2641,7 +2791,7 @@ window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph
             <span class="pub-faixa-ico" aria-hidden="true"><i class="fa-solid fa-newspaper"></i></span>
             <div class="min-w-0">
               <h2 class="text-lg md:text-xl font-bold text-white flex items-center gap-2">Publicações <span class="pub-faixa-tag"><i class="fa-solid fa-scale-balanced"></i>Diário Oficial</span></h2>
-              <p class="text-indigo-100/70 text-xs mt-0.5 hidden sm:block">Portarias, editais, instruções normativas e demais atos: prazos, status, minuta e arquivo publicado.</p>
+              <p class="pub-desc text-indigo-100/70 text-xs mt-0.5 hidden sm:block">Portarias, editais, instruções normativas e demais atos: prazos, status, minuta e arquivo publicado.</p>
               <div class="pub-pulso" id="port-resumo"></div>
             </div>
           </div>
@@ -2652,6 +2802,7 @@ window.GABDOC_CONFIG = { apiUrl: "https://script.google.com/macros/s/AKfycbwsIph
               <a href="https://www.sigadoc.mt.gov.br/siga/app/principal" target="_blank" rel="noopener noreferrer" style="--c:#4ade80" title="Abrir o SIGADOC"><span class="pub-link-ico"><i class="fa-solid fa-folder-tree"></i></span><span><b>SIGADOC</b><small>Processos</small></span><i class="fa-solid fa-arrow-up-right-from-square pub-link-seta"></i></a>
             </nav>
             <div class="flex flex-wrap items-center gap-2 md:justify-end">
+            <div class="pv-vistas" id="pub-vistas" role="tablist" aria-label="Modo de visualização"></div>
             <div class="rel-sec-bts" role="group" aria-label="Relatório e gráficos"><button type="button" onclick="abrirConfigRelatorio('publicacoes')" title="Escolher as opções, ver a prévia e gerar PDF ou Excel"><i class="fa-solid fa-file-lines"></i>Relatório<span class="rel-sec-sub">PDF · Excel</span></button><button type="button" id="btn-pub-paineis" onclick="alternarPaineisPub()" title="Mostrar ou esconder os gráficos"><i class="fa-solid fa-chart-simple"></i><span>Gráficos</span></button></div>
             <button onclick="abrirFormPortaria()" class="btn text-white pub-novo" id="btn-nova-port" data-requer="sol:2"><i class="fa-solid fa-plus"></i>Nova publicação</button>
             </div>
@@ -6029,7 +6180,10 @@ function ordenarGrade(id, key) { const st = Grades[id]; if (st.ordem === key) { 
 function buscarGrade(id, el) { Grades[id].busca = el.value; const pos = el.selectionStart; rerenderGrade(id); const n = $('gs-busca-' + id); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }
 function filtrarGrade(id, el) { Grades[id].filtros[el.dataset.k] = el.value; const k = el.dataset.k, pos = el.selectionStart; rerenderGrade(id); const n = document.querySelector(`#gs-${id} .gs-filtro[data-k="${k}"]`); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }
 function alternarFiltrosGrade(id) { const st = Grades[id]; st.mostrarFiltros = !st.mostrarFiltros; if (!st.mostrarFiltros) st.filtros = {}; rerenderGrade(id); }
-function chipGrade(id, k) { Grades[id].chip = Grades[id].chip === k ? '' : k; Grades[id].faixa = null; rerenderGrade(id); }
+function chipGrade(id, k) {
+  if (id === 'portarias' && typeof pubUI !== 'undefined' && pubUI.vista !== 'planilha') { estadoGrade('portarias'); Grades.portarias.chip = k; Grades.portarias.faixa = null; pubSet('vista', 'planilha'); return; }
+  Grades[id].chip = Grades[id].chip === k ? '' : k; Grades[id].faixa = null; rerenderGrade(id);
+}
 function exportarGrade(id) {
   const g = Grades[id], cfg = g.cfg;
   const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
@@ -8155,23 +8309,318 @@ function paineisPub(todas) {
   const pArea = `<section class="nom-painel"><h3><i class="fa-solid fa-sitemap" style="color:#d97706"></i>Por área solicitante</h3>${barras(st.porArea, corSetor, () => 'fa-circle', null, 'Sem área informada.')}</section>`;
   return `<div class="nom-paineis pub-paineis">${pFluxo}${pRitmo}${pTipo}${pArea}</div>`;
 }
+/* ========================= Publicações: modos de visualização =========================
+   Fila (lista + minuta + detalhes) · Quadro (etapas, arrastar) · Calendário (prazos) · Planilha (compacta) · Galeria (fichas). */
+const PUB_VISTAS = [['fila', 'Fila', 'fa-inbox'], ['quadro', 'Quadro', 'fa-table-columns'], ['calendario', 'Calendário', 'fa-calendar-days'], ['planilha', 'Planilha', 'fa-table-cells'], ['galeria', 'Galeria', 'fa-grip']];
+const PUB_ETAPAS = {
+  rec:  ['Recebida', '#2563eb', 'fa-inbox', 'ainda sem pedido de autorização'],
+  aut:  ['Em autorização', '#7c3aed', 'fa-file-signature', 'com as autoridades'],
+  apub: ['Aguardando publicação', '#d97706', 'fa-hourglass-half', 'autorizada, falta publicar'],
+  pub:  ['Publicada', '#16a34a', 'fa-circle-check', 'saiu no Diário Oficial'],
+  dev:  ['Devolvida', '#dc2626', 'fa-rotate-left', 'precisa de correção']
+};
+/** Etapa no fluxo: separa "Aguardando Publicação" em recebida (sem autorização) e autorizada. */
+function etapaPub(x) {
+  const st = statusPub(x);
+  if (st === 'Publicado') return 'pub';
+  if (st === 'Devolvido Para Correção') return 'dev';
+  if (st === 'Aguardando Autorização') return 'aut';
+  const a = autPub(x);
+  return a && a.situacao === 'autorizada' ? 'apub' : 'rec';
+}
+const PUB_UI_PADRAO = { vista: 'fila', sel: '', busca: '', calModo: '3sem', calRef: '', gFiltro: '', gOrdem: 'prazo', mostrarPub: false };
+const pubUI = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem('gabdoc_pub_ui') || '{}'); } catch (e) {} return Object.assign({}, PUB_UI_PADRAO, s, { busca: '', calRef: '' }); })();
+function pubSet(k, v, render = true) {
+  pubUI[k] = v;
+  try { const { busca, calRef, ...resto } = pubUI; localStorage.setItem('gabdoc_pub_ui', JSON.stringify(resto)); } catch (e) {}
+  if (render) renderPortarias();
+}
+function renderVistasPub() {
+  const el = $('pub-vistas'); if (!el) return;
+  el.innerHTML = PUB_VISTAS.map(([k, rot, ico]) => `<button type="button" role="tab" class="${pubUI.vista === k ? 'on' : ''}" aria-selected="${pubUI.vista === k}" title="Ver como ${rot}" onclick="pubSet('vista','${k}')"><i class="fa-solid ${ico}"></i><span>${rot}</span></button>`).join('');
+  const t = $('tab-portarias'); if (t) t.classList.toggle('pub-compacta', pubUI.vista === 'planilha');
+}
+/** Abre a publicação do jeito certo para cada perfil. */
+function abrirPub(id) {
+  const x = portaria(id); if (!x) return;
+  if (Store.modo === 'planilha' && minhaVezAut(x)) { if (arqDe(x, 'minuta')) revisarMinuta(id); else abrirAutPub(id); return; }
+  if (pode('sol:2')) { abrirFormPortaria(id); return; }
+  if (autPub(x)) { abrirAutPub(id); return; }
+  verArqPortaria(id, pubFeita(x) && arqDe(x, 'publicado') ? 'publicado' : 'minuta');
+}
+const pubBusca = l => { const b = Utils_norm(pubUI.busca || '').trim(); return !b ? l : l.filter(x => Utils_norm([x.numero, x.tipoDoc, x.assunto, x.processo, x.setor, x.observacao].join(' ')).includes(b)); };
+const pillEtapa = k => { const [rot, cor, ico] = PUB_ETAPAS[k]; return `<span class="gs-pill" style="--c:${cor}"><i class="fa-solid ${ico} text-[9px]"></i>${rot}</span>`; };
+const pillArea = x => x.setor ? `<span class="gs-pill" style="--c:${corSetor(x.setor)}">${esc(x.setor)}</span>` : '';
+function diasPubChip(x) {
+  if (pubFeita(x)) return x.publicadoEm ? `<span class="pv-dias ok" title="Publicada em ${fmt(x.publicadoEm)}"><i class="fa-solid fa-check"></i>${fmtCurto(x.publicadoEm)}</span>` : '';
+  const d = diasPub(x); if (d === null) return '<span class="pv-dias sem">sem prazo</span>';
+  return `<span class="pv-dias ${d < 0 ? 'v' : d <= 1 ? 'p' : d <= PUB_ALERTA ? 'a' : 'o'}" title="Prazo ${fmt(x.prazo)} · ${txtDiasPub(d)}">${d < 0 ? `venceu ${-d}d` : d === 0 ? 'hoje' : d + 'd'}</span>`;
+}
+function autMiniPub(x) {
+  const a = autPub(x); if (!a || a.situacao === 'cancelada') return '';
+  const ok = a.itens.filter(i => i.situacao === 'autorizado').length;
+  return `<span class="pv-aut" title="${esc(a.itens.map(i => i.usuario + ': ' + (SIT_ITEM_AUT[i.situacao] || SIT_ITEM_AUT.pendente)[2].toLowerCase()).join(' · '))}">${a.itens.map(i => i.situacao === 'autorizado' ? '<i class="fa-solid fa-circle-check ok"></i>' : i.situacao === 'devolvido' ? '<i class="fa-solid fa-circle-xmark dv"></i>' : i.situacao === 'revogado' ? '<i class="fa-solid fa-ban dv"></i>' : '<i class="fa-regular fa-circle pd"></i>').join('')}<b>${ok}/${a.itens.length}</b></span>`;
+}
+const btnMaisPub = x => `<button type="button" class="pv-mais" title="Mais ações" onclick="event.stopPropagation();abrirMenuAcoes('portarias','${x.id}',this)"><i class="fa-solid fa-ellipsis-vertical"></i></button>`;
+
+/* ---------- Planilha: topo compacto (uma linha) ---------- */
+function topoPlanilhaPub(todas) {
+  const n = f => todas.filter(f).length;
+  const seg = (k, rot, cor, ico, qtd) => qtd ? `<button type="button" class="pv-mini-seg" style="--c:${cor}" onclick="chipGrade('portarias','${k}')" title="Filtrar: ${esc(rot)}"><i class="fa-solid ${ico}"></i><b>${qtd}</b>${rot}</button>` : '';
+  const minhas = paraMimAut();
+  return `<div class="pv-mini" role="group" aria-label="Resumo das publicações">
+    ${minhas.length ? `<button type="button" class="pv-mini-seg forte" style="--c:${AUT_COR}" onclick="abrirAutPub('${minhas[0].id}')"><i class="fa-solid fa-pen-nib"></i><b>${minhas.length}</b>para você autorizar</button>` : ''}
+    ${seg('aut', 'em autorização', AUT_COR, 'fa-file-signature', n(x => statusPub(x) === 'Aguardando Autorização'))}
+    ${seg('agu', 'a publicar', '#d97706', 'fa-hourglass-half', n(x => statusPub(x) === 'Aguardando Publicação'))}
+    ${seg('dev', 'devolvida(s)', '#dc2626', 'fa-rotate-left', n(x => statusPub(x) === 'Devolvido Para Correção'))}
+    ${seg('pub', 'publicada(s)', '#16a34a', 'fa-circle-check', n(pubFeita))}
+    <span class="pv-mini-div"></span>
+    ${seg('venc', 'vencida(s)', '#dc2626', 'fa-triangle-exclamation', n(pubVencida))}
+    ${seg('breve', `vence(m) em ${PUB_ALERTA} dias`, '#ea580c', 'fa-bell', n(pubAVencer))}
+    ${seg('prio', 'prioridade', '#dc2626', 'fa-flag', n(x => !pubFeita(x) && prioPub(x)))}
+  </div>${pubPaineisOn() ? paineisPub(todas) : ''}`;
+}
+
+/* ---------- Fila ---------- */
+const FilaPub = { seq: 0 };
+function grupoFilaPub(todas) {
+  const l = pubBusca(todas).slice().sort(ordemPort);
+  const minhas = l.filter(x => minhaVezAut(x));
+  const resto = l.filter(x => !minhaVezAut(x));
+  const g = [];
+  if (minhas.length) g.push(['minha', 'Para você autorizar', AUT_COR, minhas]);
+  [['dev', 'Devolvidas'], ['aut', 'Em autorização'], ['apub', 'Aguardando publicação'], ['rec', 'Recebidas']].forEach(([k, rot]) => { const it = resto.filter(x => etapaPub(x) === k); if (it.length) g.push([k, rot, PUB_ETAPAS[k][1], it]); });
+  const pubs = resto.filter(x => etapaPub(x) === 'pub').sort((a, b) => String(b.publicadoEm || '').localeCompare(String(a.publicadoEm || '')));
+  if (pubs.length) g.push(['pub', 'Publicadas', PUB_ETAPAS.pub[1], pubs]);
+  return g;
+}
+function renderFilaPub(cont, todas) {
+  const grupos = grupoFilaPub(todas);
+  const lista = grupos.flatMap(g => g[0] === 'pub' && !pubUI.mostrarPub && !pubUI.busca ? [] : g[3]);
+  if (!lista.some(x => x.id === pubUI.sel)) pubUI.sel = (lista[0] || {}).id || '';
+  const sel = portaria(pubUI.sel);
+  const item = x => `<button type="button" class="pf-item ${x.id === pubUI.sel ? 'on' : ''} ${prioPub(x) && !pubFeita(x) ? 'prio' : ''}" data-id="${x.id}" onclick="${ehCelular() ? `abrirPub('${x.id}')` : `pubSelFila('${x.id}')`}">
+      <span class="pf-l1"><b>${esc(nomePub(x))}</b>${diasPubChip(x)}</span>
+      <span class="pf-l2">${esc(x.assunto || '—')}</span>
+      <span class="pf-l3">${pillArea(x)}${autMiniPub(x)}${prioPub(x) && !pubFeita(x) ? '<span class="pv-prio">PRIORIDADE</span>' : ''}</span>
+    </button>`;
+  const htmlLista = grupos.map(([k, rot, cor, it]) => {
+    const fechado = k === 'pub' && !pubUI.mostrarPub && !pubUI.busca;
+    return `<div class="pf-grupo" style="--c:${cor}"><button type="button" class="pf-gtit" ${k === 'pub' ? `onclick="pubSet('mostrarPub',${!pubUI.mostrarPub})"` : 'tabindex="-1"'}><span>${rot}</span><b>${it.length}</b>${k === 'pub' ? `<i class="fa-solid fa-chevron-${fechado ? 'down' : 'up'}"></i>` : ''}</button>${fechado ? '' : it.map(item).join('')}</div>`;
+  }).join('') || `<p class="pf-vazio"><i class="fa-solid fa-inbox"></i>${pubUI.busca ? 'Nada encontrado.' : 'Nenhuma publicação cadastrada.'}</p>`;
+  // a pré-visualização da minuta é mantida entre as atualizações automáticas
+  const docAntigo = cont.querySelector('#pf-doc');
+  const manterDoc = docAntigo && sel && docAntigo.dataset.id === sel.id && docAntigo.dataset.arq === String(sel.arquivoId || '');
+  cont.innerHTML = `<div class="pf">
+    <aside class="pf-lista">
+      <label class="pv-busca"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="pf-busca" placeholder="Buscar número, assunto, área…" value="${esc(pubUI.busca)}" oninput="pubUI.busca=this.value;clearTimeout(window._pfB);window._pfB=setTimeout(()=>{renderPortarias();const i=$('pf-busca');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},220)"></label>
+      <div class="pf-rolo scrollbar-thin" id="pf-rolo" tabindex="0" onkeydown="pubTeclaFila(event)">${htmlLista}</div>
+    </aside>
+    ${sel && !ehCelular() ? `<section class="pf-doc-box"><div id="pf-doc-slot"></div></section><aside class="pf-info scrollbar-thin">${infoFilaPub(sel)}</aside>` : !ehCelular() ? `<section class="pf-doc-box pf-vazio-box">${vazio('fa-newspaper', 'Nenhuma publicação', 'Cadastre uma publicação para começar.')}</section>` : ''}
+  </div>`;
+  const slot = $('pf-doc-slot');
+  if (slot && sel) {
+    if (manterDoc) slot.replaceWith(docAntigo);
+    else { slot.outerHTML = `<div class="pf-doc scrollbar-thin" id="pf-doc" data-id="${sel.id}" data-arq="${esc(sel.arquivoId || '')}"></div>`; previaFilaPub(sel); }
+  }
+  const on = cont.querySelector('.pf-item.on'); if (on && !manterDoc) on.scrollIntoView({ block: 'nearest' });
+}
+function pubSelFila(id) { pubUI.sel = id; renderPortarias(); }
+function pubTeclaFila(e) {
+  if (!['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) return;
+  const ids = [...document.querySelectorAll('#pf-rolo .pf-item')].map(b => b.dataset.id);
+  const i = ids.indexOf(pubUI.sel);
+  if (e.key === 'Enter') { if (pubUI.sel) abrirPub(pubUI.sel); e.preventDefault(); return; }
+  const n = ids[Math.max(0, Math.min(ids.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))];
+  if (n && n !== pubUI.sel) { e.preventDefault(); pubSelFila(n); setTimeout(() => { const r = $('pf-rolo'); if (r) r.focus(); }, 0); }
+}
+async function previaFilaPub(x) {
+  const el = $('pf-doc'); if (!el) return;
+  const seq = ++FilaPub.seq;
+  const a = arqDe(x, 'minuta');
+  const capa = `<div class="pf-capa"><span class="pf-capa-ico" style="--c:${tipoPub(x.tipoDoc)[2]}"><i class="fa-solid ${tipoPub(x.tipoDoc)[1]}"></i></span>`;
+  if (!a) { el.innerHTML = `${capa}<b>Sem minuta</b><small>Anexe o texto da publicação para ver aqui.</small>${pode('sol:2') ? `<button type="button" class="btn btn-sec" onclick="anexarArqPortaria('${x.id}','minuta')"><i class="fa-solid fa-paperclip"></i>Anexar minuta</button>` : ''}</div>`; return; }
+  el.innerHTML = `<div class="pf-capa"><i class="fa-solid fa-circle-notch fa-spin text-2xl text-indigo-500"></i><b>Abrindo a minuta…</b><small>${esc(a.nome)}${ehPdfArq(a.nome) ? '' : ' · o Word é convertido em PDF pelo Google Drive'}</small></div>`;
+  try {
+    const blob = await pdfParaVer(x.id, 'minuta');
+    const lib = await carregarPdfJs();
+    if (seq !== FilaPub.seq || !$('pf-doc')) return;
+    const doc = await lib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) }).promise;
+    if (seq !== FilaPub.seq || !$('pf-doc')) return;
+    el.innerHTML = '';
+    const larg = Math.max(260, Math.min(el.clientWidth - 40, 820)), n = Math.min(doc.numPages, 8), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (let i = 1; i <= n; i++) {
+      const pg = await doc.getPage(i); if (seq !== FilaPub.seq) return;
+      const base = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: larg / base.width * dpr });
+      const cv = document.createElement('canvas'); cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+      cv.style.width = Math.floor(vp.width / dpr) + 'px'; cv.style.height = Math.floor(vp.height / dpr) + 'px'; cv.className = 'pf-pag'; cv.setAttribute('aria-label', 'Página ' + i);
+      el.appendChild(cv);
+      await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+    }
+    if (doc.numPages > n) el.insertAdjacentHTML('beforeend', `<button type="button" class="btn btn-sec pf-mais-pag" onclick="verArqPortaria('${x.id}','minuta')">Ver as ${doc.numPages} páginas</button>`);
+  } catch (e) {
+    if (seq !== FilaPub.seq || !$('pf-doc')) return;
+    el.innerHTML = `${capa}<b>Não deu para mostrar a minuta aqui</b><small>${esc(e.message || '')}</small><button type="button" class="btn btn-sec" onclick="verArqPortaria('${x.id}','minuta')"><i class="fa-solid fa-eye"></i>Abrir no visualizador</button></div>`;
+  }
+}
+function infoFilaPub(x) {
+  const a = autPub(x), et = etapaPub(x), minha = minhaVezAut(x), podeEd = pode('sol:2');
+  const linha = (rot, v) => v ? `<span class="pf-k">${rot}</span><span class="pf-v">${v}</span>` : '';
+  const autBox = a && a.situacao !== 'cancelada' ? `<div class="pf-box"><b class="pf-box-tit"><i class="fa-solid fa-file-signature" style="color:${AUT_COR}"></i>Autorização</b>
+      <ul class="pf-aut">${a.itens.map(i => { const [c2, i2, r2] = SIT_ITEM_AUT[i.situacao] || SIT_ITEM_AUT.pendente; return `<li><i class="fa-solid ${i2}" style="color:${c2}"></i><span><b>${esc(i.usuario)}</b> · ${r2.toLowerCase()}${i.obs ? `<em>“${esc(i.obs)}”</em>` : ''}</span></li>`; }).join('')}</ul>
+      ${a.mensagem ? `<p class="pf-msg">“${esc(a.mensagem)}”${a.pedidoPor ? ` <span>— ${esc(a.pedidoPor)}</span>` : ''}</p>` : ''}</div>` : '';
+  const bts = [];
+  if (minha) bts.push(`<button type="button" class="btn !h-10 text-white" style="background:#16a34a" onclick="${arqDe(x, 'minuta') ? `revisarMinuta('${x.id}')` : `abrirAutPub('${x.id}')`}"><i class="fa-solid fa-pen-nib"></i>Autorizar ou devolver</button>`);
+  if (!minha && a && a.situacao !== 'cancelada') bts.push(`<button type="button" class="btn btn-sec !h-10" onclick="abrirAutPub('${x.id}')"><i class="fa-solid fa-file-signature" style="color:${AUT_COR}"></i>Ver a autorização</button>`);
+  if (podeEd && !autPendente(x) && !pubFeita(x) && (!a || ['cancelada', 'devolvida', 'revogada'].includes(a.situacao))) bts.push(`<button type="button" class="btn !h-10 text-white" style="background:${AUT_COR}" onclick="abrirPedirAut('${x.id}')"><i class="fa-solid fa-paper-plane"></i>${a ? 'Pedir de novo' : 'Pedir autorização'}</button>`);
+  if (podeEd && et === 'apub') bts.push(`<button type="button" class="btn !h-10 text-white" style="background:#16a34a" onclick="editarPortCampos(portaria('${x.id}'),{status:'Publicado'})"><i class="fa-solid fa-newspaper"></i>Marcar como publicada</button>`);
+  if (podeEd) bts.push(`<button type="button" class="btn btn-sec !h-10" onclick="abrirFormPortaria('${x.id}')"><i class="fa-solid fa-pen"></i>Formulário</button>`);
+  return `<div class="pf-cab">${pillEtapa(et)}${prioPub(x) && !pubFeita(x) ? '<span class="pv-prio">PRIORIDADE</span>' : ''}${btnMaisPub(x)}</div>
+    <h3 class="pf-tit">${esc(nomePub(x))}</h3><p class="pf-sub">${esc(x.assunto || '')}</p>
+    <div class="pf-dados">${linha('Prazo', `${diasPubChip(x)} ${x.prazo ? fmt(x.prazo) : ''}`)}${linha('Área', pillArea(x))}${linha('Processo', x.processo ? (x.link ? `<a href="${esc(urlSegura(x.link))}" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-600 hover:underline">${esc(x.processo)}</a>` : `<b>${esc(x.processo)}</b>`) : '')}${linha('Tipo', esc(x.tipoDoc || ''))}${linha('Recebida', x.recebimento ? fmt(x.recebimento) : '')}${linha('Publicada', x.publicadoEm ? fmt(x.publicadoEm) : '')}</div>
+    ${autBox}
+    ${x.observacao ? `<div class="pf-box"><b class="pf-box-tit"><i class="fa-solid fa-note-sticky text-ink3"></i>Observação</b><p class="text-[12.5px] text-ink2 mt-1">${esc(x.observacao)}</p></div>` : ''}
+    <div class="pf-arqs">${['minuta', 'publicado'].map(q => { const f = arqDe(x, q); return f ? `<button type="button" class="pf-arq" onclick="verArqPortaria('${x.id}','${q}')"><i class="fa-solid ${icoArq(f.nome)[0]}" style="color:${icoArq(f.nome)[1]}"></i><span><b>${PUB_ARQS[q].rot}</b><small>${esc(f.nome)}</small></span></button>` : ''; }).join('')}</div>
+    <div class="pf-bts">${bts.join('')}</div>`;
+}
+
+/* ---------- Quadro ---------- */
+function renderQuadroPub(cont, todas) {
+  const l = pubBusca(todas);
+  const dev = l.filter(x => etapaPub(x) === 'dev');
+  const podeEd = pode('sol:2');
+  const card = x => `<article class="pq-card ${prioPub(x) && !pubFeita(x) ? 'prio' : ''} ${minhaVezAut(x) ? 'minha' : ''}" data-id="${x.id}" ${podeEd ? 'draggable="true" ondragstart="pqArrastar(event)"' : ''} onclick="abrirPub('${x.id}')" tabindex="0" onkeydown="if(event.key==='Enter')abrirPub('${x.id}')">
+      ${prioPub(x) && !pubFeita(x) ? '<span class="pv-prio pq-prio">PRIORIDADE</span>' : ''}
+      <span class="pq-l1"><b>${esc(nomePub(x))}</b>${diasPubChip(x)}</span>
+      <p class="pq-ass">${esc(x.assunto || '—')}</p>
+      <span class="pq-l3">${pillArea(x)}<span class="flex items-center gap-1">${autMiniPub(x)}${btnMaisPub(x)}</span></span>
+      ${minhaVezAut(x) ? '<span class="pq-voce"><i class="fa-solid fa-pen-nib"></i>sua vez de autorizar</span>' : ''}
+    </article>`;
+  const col = k => {
+    const [rot, cor, ico, sub] = PUB_ETAPAS[k];
+    let it = l.filter(x => etapaPub(x) === k).sort(ordemPort);
+    if (k === 'pub') it = it.sort((a, b) => String(b.publicadoEm || '').localeCompare(String(a.publicadoEm || ''))).slice(0, 30);
+    return `<section class="pq-col" style="--c:${cor}" data-etapa="${k}" ${podeEd ? 'ondragover="pqSobre(event)" ondragleave="this.classList.remove(\'alvo\')" ondrop="pqSoltar(event)"' : ''}>
+      <header><i class="fa-solid ${ico}"></i><span class="min-w-0"><b>${rot}</b><small>${sub}</small></span><span class="pq-n">${l.filter(x => etapaPub(x) === k).length}</span></header>
+      <div class="pq-corpo scrollbar-thin">${it.map(card).join('') || `<p class="pq-vazio">${podeEd && k !== 'aut' ? 'Arraste uma publicação para cá' : 'Nenhuma'}</p>`}${k === 'aut' && podeEd ? '<p class="pq-dica"><i class="fa-solid fa-lock"></i>Soltar aqui pede a autorização; a saída depende das autoridades</p>' : ''}</div>
+    </section>`;
+  };
+  cont.innerHTML = `<div class="pq">
+    <div class="pq-topo"><label class="pv-busca"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="pq-busca" placeholder="Buscar…" value="${esc(pubUI.busca)}" oninput="pubUI.busca=this.value;clearTimeout(window._pqB);window._pqB=setTimeout(()=>{renderPortarias();const i=$('pq-busca');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},220)"></label>
+      ${podeEd ? '<span class="pq-ajuda"><i class="fa-solid fa-hand-pointer"></i>Arraste os cartões para mudar de etapa</span>' : ''}</div>
+    <div class="pq-dev ${dev.length ? '' : 'vazia'}" data-etapa="dev" ${podeEd ? 'ondragover="pqSobre(event)" ondragleave="this.classList.remove(\'alvo\')" ondrop="pqSoltar(event)"' : ''}>
+      <span class="gs-pill" style="--c:#dc2626"><i class="fa-solid fa-rotate-left"></i>Devolvidas · ${dev.length}</span>
+      ${dev.length ? dev.map(x => { const a = autPub(x), d = a && a.itens.find(i => i.situacao === 'devolvido'); return `<button type="button" class="pq-dev-it" data-id="${x.id}" ${podeEd ? 'draggable="true" ondragstart="pqArrastar(event)"' : ''} onclick="abrirPub('${x.id}')"><b>${esc(nomePub(x))}</b><span>${esc(x.assunto || '')}</span>${d && d.obs ? `<em>“${esc(d.obs)}”</em>` : ''}</button>`; }).join('') : `<span class="text-[12px] text-ink3">${podeEd ? 'Nenhuma devolvida · arraste para cá para devolver' : 'Nenhuma devolvida'}</span>`}
+    </div>
+    <div class="pq-cols">${['rec', 'aut', 'apub', 'pub'].map(col).join('')}</div>
+  </div>`;
+}
+let pqArrastando = '';
+function pqArrastar(e) { pqArrastando = e.currentTarget.dataset.id; try { e.dataTransfer.setData('text/plain', pqArrastando); e.dataTransfer.effectAllowed = 'move'; } catch (x) {} }
+function pqSobre(e) { e.preventDefault(); e.currentTarget.classList.add('alvo'); }
+async function pqSoltar(e) {
+  e.preventDefault(); e.currentTarget.classList.remove('alvo');
+  const id = (e.dataTransfer && e.dataTransfer.getData('text/plain')) || pqArrastando; pqArrastando = '';
+  const x = portaria(id); if (!x) return;
+  const para = e.currentTarget.dataset.etapa, de = etapaPub(x);
+  if (para === de) return;
+  if (de === 'aut') { toast('Esta publicação está com as autoridades: a etapa muda quando elas decidirem (ou cancele o pedido).', 'fa-file-signature'); return; }
+  if (para === 'aut') { if (pubFeita(x)) { toast('Já publicada: não precisa de autorização.', 'fa-circle-info'); return; } abrirPedirAut(id); return; }
+  if (para === 'apub' && !(autPub(x) && autPub(x).situacao === 'autorizada')) { toast('"Aguardando publicação" vem depois da autorização. Solte em "Em autorização" para pedir, ou em "Publicada".', 'fa-circle-info'); return; }
+  const st = { rec: 'Aguardando Publicação', apub: 'Aguardando Publicação', pub: 'Publicado', dev: 'Devolvido Para Correção' }[para];
+  if (await editarPortCampos(x, { status: st })) toast(`${nomePub(x)} → ${PUB_ETAPAS[para][0]}`, PUB_ETAPAS[para][2]);
+}
+
+/* ---------- Calendário ---------- */
+const segDaSemana = d => { const x = new Date(d + 'T12:00'); const w = (x.getDay() + 6) % 7; x.setDate(x.getDate() - w); return iso(x); };
+const somaDiasIso = (d, n) => { const x = new Date(d + 'T12:00'); x.setDate(x.getDate() + n); return iso(x); };
+function periodoCalPub() {
+  const hoje = hojeISO(), m = pubUI.calModo;
+  let ini, dias;
+  if (m === 'mes') {
+    const ref = pubUI.calRef || hoje.slice(0, 7) + '-01';
+    const prim = ref.slice(0, 7) + '-01'; ini = segDaSemana(prim);
+    const fimMes = iso(new Date(+prim.slice(0, 4), +prim.slice(5, 7), 0)); dias = Math.ceil((diasEntre(ini, fimMes) + 1) / 7) * 7;
+    const t = new Date(prim + 'T12:00').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+    return { ini, dias, titulo: t.charAt(0).toUpperCase() + t.slice(1), mesRef: prim.slice(0, 7) };
+  }
+  ini = pubUI.calRef || (m === 'semana' ? segDaSemana(hoje) : somaDiasIso(segDaSemana(hoje), -7));
+  dias = m === 'semana' ? 7 : 21;
+  const fim = somaDiasIso(ini, dias - 1);
+  const f = d => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
+  return { ini, dias, titulo: `${f(ini)} – ${f(fim)}` };
+}
+function navCalPub(passo) {
+  if (passo === 0) { pubUI.calRef = ''; renderPortarias(); return; }
+  const p = periodoCalPub();
+  if (pubUI.calModo === 'mes') { const d = new Date(p.mesRef + '-01T12:00'); d.setMonth(d.getMonth() + passo); pubUI.calRef = iso(d).slice(0, 7) + '-01'; }
+  else pubUI.calRef = somaDiasIso(p.ini, passo * (pubUI.calModo === 'semana' ? 7 : 7));
+  renderPortarias();
+}
+function renderCalendarioPub(cont, todas) {
+  const hoje = hojeISO(), p = periodoCalPub();
+  const porDia = {};
+  pubBusca(todas).forEach(x => { const d = pubFeita(x) ? x.publicadoEm : x.prazo; if (d) (porDia[d] = porDia[d] || []).push(x); });
+  const evt = x => { const k = etapaPub(x), cor = PUB_ETAPAS[k][1]; return `<button type="button" class="pc-ev ${prioPub(x) && !pubFeita(x) ? 'prio' : ''} ${pubFeita(x) ? 'feito' : ''}" style="--c:${cor}" onclick="abrirPub('${x.id}')" title="${esc(nomePub(x) + ' · ' + (x.assunto || '') + ' · ' + PUB_ETAPAS[k][0])}"><b>${esc(nomePub(x).replace(/^Portaria /, 'Port. ').replace(/^Instrução Normativa (IN )?/, 'IN ').replace(/^Resolução/, 'Res.'))}</b><span>${esc(x.assunto || '')}</span></button>`; };
+  const dias = [];
+  for (let i = 0; i < p.dias; i++) dias.push(somaDiasIso(p.ini, i));
+  const semanas = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+  const cel = d => { const evs = (porDia[d] || []).sort(ordemPort), fora = p.mesRef && d.slice(0, 7) !== p.mesRef, fds = [5, 6].includes((new Date(d + 'T12:00').getDay() + 6) % 7);
+    return `<div class="pc-dia ${d === hoje ? 'hoje' : ''} ${fora ? 'fora' : ''} ${fds ? 'fds' : ''} ${d < hoje ? 'passado' : ''}"><span class="pc-num">${+d.slice(8)}${d.slice(8) === '01' || d === dias[0] ? ' ' + new Date(d + 'T12:00').toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '') : ''}${d === hoje ? '<i>hoje</i>' : ''}</span>${evs.slice(0, pubUI.calModo === 'mes' ? 3 : 6).map(evt).join('')}${evs.length > (pubUI.calModo === 'mes' ? 3 : 6) ? `<span class="pc-mais">+${evs.length - (pubUI.calModo === 'mes' ? 3 : 6)}</span>` : ''}</div>`; };
+  const venc = todas.filter(pubVencida).sort((a, b) => diasPub(a) - diasPub(b)), sem = todas.filter(x => !pubFeita(x) && !x.prazo);
+  const lado = `<aside class="pc-lado scrollbar-thin">
+    <h4><i class="fa-solid fa-triangle-exclamation" style="color:#dc2626"></i>Vencidas <span>${venc.length}</span></h4>
+    ${venc.map(x => `<button type="button" class="pc-li" onclick="abrirPub('${x.id}')"><span><b>${esc(nomePub(x))}</b>${diasPubChip(x)}</span><small>${esc(x.assunto || '')}</small></button>`).join('') || '<p class="pc-nada">Nenhuma vencida.</p>'}
+    <h4><i class="fa-regular fa-calendar-xmark text-ink3"></i>Sem prazo <span>${sem.length}</span></h4>
+    ${sem.map(x => `<button type="button" class="pc-li" onclick="abrirPub('${x.id}')"><span><b>${esc(nomePub(x))}</b></span><small>${esc(x.assunto || '')}</small></button>`).join('') || '<p class="pc-nada">Todas têm prazo.</p>'}
+    <div class="pc-leg">${Object.entries(PUB_ETAPAS).map(([k, [r, c]]) => `<span><i style="background:${c}"></i>${r}</span>`).join('')}<span class="mut">Publicadas aparecem no dia da publicação</span></div>
+  </aside>`;
+  const agenda = () => dias.filter(d => (porDia[d] || []).length || d === hoje).map(d => `<div class="pc-ag ${d === hoje ? 'hoje' : ''}"><b class="pc-ag-d">${new Date(d + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' })}${d === hoje ? ' · hoje' : ''}</b>${(porDia[d] || []).map(evt).join('') || '<span class="pc-nada">Nada neste dia</span>'}</div>`).join('');
+  cont.innerHTML = `<div class="pc">
+    <div class="pc-topo"><b class="pc-tit">${esc(p.titulo)}</b>
+      <span class="pc-nav"><button type="button" class="btn btn-sec !h-9" onclick="navCalPub(-1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button><button type="button" class="btn btn-sec !h-9" onclick="navCalPub(0)">Hoje</button><button type="button" class="btn btn-sec !h-9" onclick="navCalPub(1)" aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button></span>
+      <span class="pc-modos">${[['semana', 'Semana'], ['3sem', '3 semanas'], ['mes', 'Mês']].map(([k, r]) => `<button type="button" class="${pubUI.calModo === k ? 'on' : ''}" onclick="pubUI.calRef='';pubSet('calModo','${k}')">${r}</button>`).join('')}</span></div>
+    <div class="pc-corpo">
+      ${ehCelular() ? `<div class="pc-agenda scrollbar-thin">${agenda()}</div>` : `<div class="pc-grade-box scrollbar-thin"><div class="pc-sem">${semanas.map(s => `<span>${s}</span>`).join('')}</div><div class="pc-grade ${pubUI.calModo}">${dias.map(cel).join('')}</div></div>`}
+      ${lado}
+    </div>
+  </div>`;
+}
+
+/* ---------- Galeria ---------- */
+function renderGaleriaPub(cont, todas) {
+  const filtros = [['', 'Todas', PORT_COR, () => true]].concat(paraMimAut().length ? [['minha', 'Para mim', AUT_COR, x => !!minhaVezAut(x)]] : [])
+    .concat(['aut', 'apub', 'rec', 'dev', 'pub'].map(k => [k, PUB_ETAPAS[k][0], PUB_ETAPAS[k][1], x => etapaPub(x) === k]));
+  const f = filtros.find(x => x[0] === pubUI.gFiltro) || filtros[0];
+  let l = pubBusca(todas).filter(f[3]);
+  l = l.sort(pubUI.gOrdem === 'recente' ? ordemPortRec : (a, b) => (pubFeita(a) - pubFeita(b)) || ordemPort(a, b));
+  const mini = x => { const [t, ico, cor] = tipoPub(x.tipoDoc); return `<div class="pg-mini" style="--c:${cor}"><div class="pg-folha"><span class="pg-org">SECRETARIA DE ESTADO DE EDUCAÇÃO</span><i class="fa-solid ${ico} pg-ico"></i><b>${esc(String(x.numero || x.tipoDoc || 'Publicação').toUpperCase())}</b><span class="pg-ementa">${esc(x.assunto || '')}</span>${'<span class="pg-lin"></span>'.repeat(5)}</div></div>`; };
+  const card = x => `<article class="pg-card ${prioPub(x) && !pubFeita(x) ? 'prio' : ''}" onclick="abrirPub('${x.id}')" tabindex="0" onkeydown="if(event.key==='Enter')abrirPub('${x.id}')">
+      ${prioPub(x) && !pubFeita(x) ? '<span class="pv-prio pg-prio">PRIORIDADE</span>' : ''}${minhaVezAut(x) ? '<span class="pg-voce"><i class="fa-solid fa-pen-nib"></i>sua vez</span>' : ''}
+      ${mini(x)}
+      <div class="pg-info"><span class="pg-l1">${pillEtapa(etapaPub(x))}${diasPubChip(x)}</span><b class="pg-nome">${esc(nomePub(x))}</b><p class="pg-ass">${esc(x.assunto || '—')}</p><span class="pg-l3">${pillArea(x)}<span class="flex items-center gap-1">${autMiniPub(x)}${btnMaisPub(x)}</span></span></div>
+    </article>`;
+  cont.innerHTML = `<div class="pg">
+    <div class="pg-topo"><div class="pg-filtros">${filtros.map(([k, r, c, fn]) => `<button type="button" class="${pubUI.gFiltro === k ? 'on' : ''}" style="--c:${c}" onclick="pubSet('gFiltro','${k}')">${r} <b>${pubBusca(todas).filter(fn).length}</b></button>`).join('')}</div>
+      <label class="pv-busca"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="pg-busca" placeholder="Buscar…" value="${esc(pubUI.busca)}" oninput="pubUI.busca=this.value;clearTimeout(window._pgB);window._pgB=setTimeout(()=>{renderPortarias();const i=$('pg-busca');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},220)"></label>
+      <button type="button" class="btn btn-sec !h-9" onclick="pubSet('gOrdem','${pubUI.gOrdem === 'prazo' ? 'recente' : 'prazo'}')" title="Mudar a ordem"><i class="fa-solid fa-arrow-down-wide-short"></i>${pubUI.gOrdem === 'prazo' ? 'Prazo' : 'Mais recentes'}</button></div>
+    <div class="pg-grade scrollbar-thin">${l.map(card).join('') || `<p class="pf-vazio"><i class="fa-solid fa-inbox"></i>Nenhuma publicação aqui.</p>`}</div>
+  </div>`;
+}
+
 function renderPortarias() {
   const cont = $('port-corpo');
   const todas = Store.portarias || [];
   pulsoPub(todas); botaoPaineisPub();
+  renderVistasPub();
   if (!Store.pronto) { cont.innerHTML = estadoInicial(); return; }
   const conta = st => todas.filter(x => statusPub(x) === st).length;
   const tipos = [...new Set(todas.map(x => x.tipoDoc).filter(Boolean))].sort();
   const tot = Math.max(1, todas.length);
   const kpi = (cor, ico, rot, val, sub, chip) => `<button type="button" class="dv-kpi pub-kpi" style="--c:${cor}" onclick="chipGrade('portarias','${chip}')" title="Filtrar: ${esc(rot)}"><span class="pub-kpi-ico"><i class="fa-solid ${ico}"></i></span><span class="rot">${rot}</span><span class="val">${val}${chip && todas.length ? `<small>${Math.round(val * 100 / tot)}%</small>` : ''}</span><span class="sub">${sub}</span>${chip ? `<span class="pub-kpi-barra"><span style="width:${Math.round(val * 100 / tot)}%"></span></span>` : ''}</button>`;
-  renderGrade(cont, {
+  const cfg = {
     id: 'portarias', area: 'sol', linhas: todas, fonte: () => Store.portarias,
-    topo: `${caixaAutPub(todas)}${alertaPrazosPub(todas)}<div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-      ${kpi(PORT_COR, 'fa-newspaper', 'Publicações', todas.length, todas.some(x => !pubFeita(x) && prioPub(x)) ? `<span class="text-red-600 font-bold"><i class="fa-solid fa-flag mr-1"></i>${todas.filter(x => !pubFeita(x) && prioPub(x)).length} prioridade(s)</span>` : `${tipos.length} tipo(s) de documento`, todas.some(x => !pubFeita(x) && prioPub(x)) ? 'prio' : '')}
-      ${kpi(AUT_COR, 'fa-file-signature', 'Em autorização', conta('Aguardando Autorização'), paraMimAut().length ? `<span class="font-bold" style="color:${AUT_COR}">${paraMimAut().length} para você autorizar</span>` : `${todas.filter(x => (autPub(x) || {}).situacao === 'autorizada' && !pubFeita(x)).length} autorizada(s) a publicar`, 'aut')}
-      ${kpi('#d97706', 'fa-hourglass-half', 'Aguardando publicação', conta('Aguardando Publicação'), todas.some(pubVencida) ? `<span class="text-red-600 font-bold">${todas.filter(pubVencida).length} com prazo vencido</span>` : `${todas.filter(pubAVencer).length} vencem em até ${PUB_ALERTA} dias`, 'agu')}
-      ${kpi('#16a34a', 'fa-circle-check', 'Publicadas', conta('Publicado'), `${todas.filter(x => pubFeita(x) && !x.pubId).length} sem o arquivo publicado`, 'pub')}
-      ${kpi('#dc2626', 'fa-rotate-left', 'Devolvidas p/ correção', conta('Devolvido Para Correção'), 'precisam de ajuste', 'dev')}</div>${pubPaineisOn() ? paineisPub(todas) : ''}`,
+    topo: topoPlanilhaPub(todas),
     colunas: [
       // ordem pedida: Processo · Documento · Assunto · Prazo · Minuta · Arquivo publicado (o status e o link ficam em Ações)
       { key: 'processo', rot: 'Número do Processo', rotCompacto: 'Processo', w: 200, wCompacta: 114, tipo: 'texto', editavel: true, classe: 'gs-forte' },
@@ -8246,8 +8695,13 @@ function renderPortarias() {
     novaLinha: () => abrirFormPortaria(), textoNovaLinha: 'Nova publicação (abre o formulário)',
     textoVazio: 'Nenhuma publicação cadastrada.',
     botaoNovo: `<button class="btn btn-pri !h-9" style="background:${PORT_COR};border-color:${PORT_COR}" onclick="abrirFormPortaria()"><i class="fa-solid fa-plus"></i>Nova publicação</button>`
-  });
+  };
   if (!$('lista-tipos-pub')) document.body.insertAdjacentHTML('beforeend', `<datalist id="lista-tipos-pub">${PUB_TIPOS.map(t => `<option value="${esc(t[0])}">`).join('')}</datalist>`);
+  cont.classList.toggle('pv-cont', pubUI.vista !== 'planilha');
+  if (pubUI.vista === 'planilha') { renderGrade(cont, cfg); return; }
+  // as outras vistas usam o mesmo menu de ações da planilha
+  fecharMenuAcoes(); estadoGrade('portarias', cfg.estadoInicial); Grades.portarias.cfg = cfg;
+  ({ fila: renderFilaPub, quadro: renderQuadroPub, calendario: renderCalendarioPub, galeria: renderGaleriaPub }[pubUI.vista] || renderFilaPub)(cont, todas);
 }
 
 /* ----- Casa Civil (somente as da Casa Civil) ----- */
